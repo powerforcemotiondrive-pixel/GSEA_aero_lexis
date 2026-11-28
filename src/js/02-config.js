@@ -1,4 +1,4 @@
-// 12-Card Hub Configuration & Shared UI Helpers
+// 13-Card Cockpit Deck Configuration (Card 00 Guide + 9 Domains + 3 Practical Labs/Exam) & Shared Helpers
 (function () {
   var DOMAIN_IMAGES = [
     'images/aas_m1card1.jpg',
@@ -27,60 +27,86 @@
   function buildCardsConfig() {
     var d = window.AERO_LEXIS_DATA || {};
     var domains = d.domains || [];
-    var cards = domains.map(function (dom, idx) {
+    var cards = [
+      {
+        idx: 0,
+        kind: 'guide',
+        cardNum: '00',
+        tag: 'STUDENT GUIDE',
+        shortTitle: 'Start Here — Guide',
+        title: 'Welcome & How to Use Aero Lexis',
+        subtitle: 'Student Self-Study Guide & Navigation Overview',
+        description: 'Build active mastery of 306 operational aviation English terms across 9 core domains, 5 interactive engineering schematics, operational labs, and timed self-assessment exams.',
+        image: 'images/aas_m1card1.jpg',
+        meta: '4-Step Study Guide',
+        keyTopics: ['306 Curated Terms', '4 Exercise Modes', '5 Technical Blueprints', '75% Mastery Benchmark'],
+        color: { primary: '#d97706', badge: 'bg-amber-100 text-amber-900 border-amber-200' }
+      }
+    ];
+
+    domains.forEach(function (dom, domIdx) {
       var termsCount = (d.lexicon || []).filter(function (t) { return t.domain === dom.id; }).length;
-      var col = DOMAIN_COLORS[idx % DOMAIN_COLORS.length];
-      return {
-        idx: idx,
+      var col = DOMAIN_COLORS[domIdx % DOMAIN_COLORS.length];
+      var numStr = dom.index || String(domIdx + 1).padStart(2, '0');
+      cards.push({
+        idx: domIdx + 1,
         kind: 'domain',
         domainId: dom.id,
-        cardNum: dom.index || String(idx + 1).padStart(2, '0'),
-        tag: 'DOMAIN ' + (dom.index || String(idx + 1).padStart(2, '0')),
+        cardNum: numStr,
+        tag: 'DOMAIN ' + numStr,
+        shortTitle: dom.shortTitle || dom.title,
         title: dom.title,
         subtitle: dom.subtitle,
         description: dom.description,
-        image: DOMAIN_IMAGES[idx] || 'images/aas_m1card1.jpg',
+        image: DOMAIN_IMAGES[domIdx] || 'images/aas_m1card1.jpg',
         meta: termsCount + ' Terms',
+        keyTopics: dom.keyTopics || [],
         color: col
-      };
+      });
     });
 
     cards.push({
-      idx: 9,
+      idx: 10,
       kind: 'diagrams',
       cardNum: '10',
       tag: 'VISUAL LABS',
+      shortTitle: 'Blueprint Diagrams',
       title: 'Technical Blueprint Diagrams',
       subtitle: '5 interactive aviation schematics with 50 clickable hotspots',
       description: 'Inspect exterior airframe assemblies, GSE turnaround stands, aerodynamic weather profiles, turbofan cutaways, and runway emergency layouts in Explore or Spotter Test mode.',
       image: 'images/aas_m3card2.jpg',
       meta: ((d.visualDiagrams || []).length) + ' Diagrams',
+      keyTopics: ['Airliner Exterior (12)', 'Apron & GSE (10)', 'Weather & Flight (8)', 'Turbofan Cutaway (10)', 'Runway & ARFF (10)'],
       color: { primary: '#0369a1', badge: 'bg-sky-100 text-sky-900 border-sky-200' }
     });
 
     cards.push({
-      idx: 10,
+      idx: 11,
       kind: 'labs',
       cardNum: '11',
       tag: 'PRACTICE LABS',
+      shortTitle: 'Operational Labs',
       title: 'Triage, Collocations & Reports',
       subtitle: '6 sorting boards, 72 collocation pairs, 18 reports & 24 logic drills',
-      description: 'All cross-domain operational sorting boards, verb-noun collocations, safety/maintenance cloze reports, and odd-one-out drills gathered in one focused training bay.',
+      description: 'All cross-domain operational sorting boards, verb-noun collocations, safety and maintenance cloze reports, and odd-one-out drills gathered in one focused training bay.',
       image: 'images/aas_m3card3.jpg',
       meta: ((d.triageChallenges || []).length) + ' Boards • ' + ((d.gapFills || []).length) + ' Reports',
+      keyTopics: ['6 Sorting Boards', '72 Collocation Pairs', '18 Cloze Reports', '24 Odd-One-Out Drills'],
       color: { primary: '#b45309', badge: 'bg-amber-100 text-amber-900 border-amber-200' }
     });
 
     cards.push({
-      idx: 11,
+      idx: 12,
       kind: 'exam',
       cardNum: '12',
       tag: 'ASSESSMENT',
+      shortTitle: 'Timed Exam & Report',
       title: 'Timed Exam & Progress Report',
       subtitle: '15Q / 25Q / 40Q closed-book timed tests & SCORM mastery export',
       description: 'Test your operational vocabulary under timed conditions, review every answer with explanations, and export your mastery summary for teachers or Moodle SCORM.',
       image: 'images/aas_m3card4.jpg',
       meta: '75% Mastery Target',
+      keyTopics: ['15Q / 25Q / 40Q Timed Test', 'Detailed Answer Review', 'Composite Mastery Tracking', 'Teacher CSV Export'],
       color: { primary: '#047857', badge: 'bg-emerald-100 text-emerald-900 border-emerald-200' }
     });
 
