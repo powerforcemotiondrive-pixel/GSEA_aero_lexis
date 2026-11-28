@@ -1,14 +1,40 @@
 {
   "name": "enac-gsea-aero-lexis",
   "version": "1.0.0",
-  "description": "ENAC GSEA Aero Lexis — Interactive Vocabulary & SCORM 1.2 Hub",
+  "description": "ENAC GSEA Aero Lexis — Operational Technical English Hub & SCORM 1.2 Package",
+  "main": "index.html",
   "scripts": {
-    "test": "node scripts/validate.js",
-    "validate": "node scripts/validate.js",
-    "package": "node scripts/package-scorm.js",
-    "ingest": "node scripts/ingest.js"
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./output.css --minify",
+    "build:html": "node scripts/build-html.js",
+    "build": "node scripts/build-html.js && npx @tailwindcss/cli -i ./src/input.css -o ./output.css --minify",
+    "test": "node scripts/validate-syntax.js",
+    "validate": "node scripts/validate-syntax.js",
+    "bug": "node scripts/validate-syntax.js",
+    "bug:check": "node scripts/validate-syntax.js",
+    "package": "npm run build && node scripts/validate-syntax.js && node scripts/package-scorm.js && node scripts/package-iso.js",
+    "package:scorm": "node scripts/package-scorm.js",
+    "package:iso": "node scripts/package-iso.js",
+    "backup": "node scripts/backup.js",
+    "dev:css": "npx @tailwindcss/cli -i ./src/input.css -o ./output.css --watch",
+    "serve": "python3 -m http.server 8080"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/powerforcemotiondrive-pixel/GSEA_aero_lexis.git"
+  },
+  "keywords": [
+    "enac",
+    "gsea",
+    "aero-lexis",
+    "technical-english",
+    "aviation",
+    "scorm"
+  ],
   "author": "Phil PARRIS",
-  "license": "UNLICENSED",
-  "private": true
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
 }

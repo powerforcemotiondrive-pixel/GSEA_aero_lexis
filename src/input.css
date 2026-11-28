@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Cockpit Deck Chassis & Technical Background */
+body {
+  background-color: #f1f5f9;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.085) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+  background-attachment: fixed;
+}
+
+.textured-header {
+  background-color: #1e293b;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 75%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.2) 100%);
+  background-size: 100% 100%, 16px 16px, 16px 16px, 100% 100%;
+}
+
+/* Persistent Slide-Over Drawer Animation (mounted once) */
+@keyframes drawerSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.drawer-panel-enter {
+  animation: drawerSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Blueprint Diagram Canvas */
+.blueprint-canvas {
+  background-color: #0b1628;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.hotspot-pin {
+  transform: translate(-50%, -50%);
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="ENAC_GSEA_AERO_LEXIS" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="ENAC_GSEA_AERO_LEXIS_ORG">
+    <organization identifier="ENAC_GSEA_AERO_LEXIS_ORG">
+      <title>ENAC GSEA Aero Lexis — Operational Technical English Hub</title>
+      <item identifier="ITEM_1" identifierref="RES_1" isvisible="true">
+        <title>ENAC GSEA Aero Lexis — Operational Technical English Hub</title>
+        <adlcp:masteryscore>75</adlcp:masteryscore>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES_1" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="output.css"/>
+      <file href="data/curriculum-data.js"/>
+      <file href="COPYRIGHT.md"/>
+      <file href="CHECKSUMS.sha256"/>
+      <file href="images/aas_m1card1.jpg"/>
+      <file href="images/aas_m1card2.jpg"/>
+      <file href="images/aas_m1card3.jpg"/>
+      <file href="images/aas_m1card4.jpg"/>
+      <file href="images/aas_m2card1.jpg"/>
+      <file href="images/aas_m2card2.jpg"/>
+      <file href="images/aas_m2card3.jpg"/>
+      <file href="images/aas_m2card4.jpg"/>
+      <file href="images/aas_m3card1.jpg"/>
+      <file href="images/aas_m3card2.jpg"/>
+      <file href="images/aas_m3card3.jpg"/>
+      <file href="images/aas_m3card4.jpg"/>
+    </resource>
+  </resources>
+</manifest>
