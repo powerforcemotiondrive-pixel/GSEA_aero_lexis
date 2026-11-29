@@ -42,6 +42,14 @@ These architectural rules apply across all releases and must be strictly maintai
 ### G. Invisible Copyright & Authorship Attribution
 - All materials are protected under French Intellectual Property law (Articles L.111-1 & L.121-1 CPI) with author attribution to **Phil PARRIS** (ENAC — Département LH / LAN), kept 100% invisible on student UI via `<meta>` tags, `COPYRIGHT.md`, and code headers.
 
+### H. Automated Project Backups (`backup1`–`backup3`, `backupt`, `backupg`, `backupl`, `backups` & `backup all`)
+- **`backup1` / `backup2` / `backup3`**: Backs up `GSEA_semester_1`, `GSEA_semester_2`, or `GSEA_semester_3` into `/Users/philparris/Documents/moodle_backups/<project>/`.
+- **`backupt` (`backup teachers`)**: Backs up `GSEA_teachers` into `/Users/philparris/Documents/moodle_backups/GSEA_teachers/`.
+- **`backupg` (`backup global`)**: Backs up `GSEA_Global` into `/Users/philparris/Documents/moodle_backups/GSEA_global/`.
+- **`backupl` (`backup lexis`)**: Backs up `GSEA_aero_lexis` into `/Users/philparris/Documents/moodle_backups/GSEA_aero_lexis/`.
+- **`backups` (`backup studio`)**: Backs up `GSEA_studio` into `/Users/philparris/Documents/moodle_backups/GSEA_studio/`.
+- **`backup all`**: Runs `npm run backup:all` (or `node scripts/backup.js all`) to bundle dated archives across all seven active hubs into `/Users/philparris/Documents/moodle_backups/<project>/` and confirms their file paths and sizes.
+
 ---
 
 ## 2. Standard Development & Verification Commands
