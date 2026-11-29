@@ -50,6 +50,12 @@ These architectural rules apply across all releases and must be strictly maintai
 - **`backups` (`backup studio`)**: Backs up `GSEA_studio` into `/Users/philparris/Documents/moodle_backups/GSEA_studio/`.
 - **`backup all`**: Runs `npm run backup:all` (or `node scripts/backup.js all`) to bundle dated archives across all seven active hubs into `/Users/philparris/Documents/moodle_backups/<project>/` and confirms their file paths and sizes.
 
+### I. Sandbox Safe-Testing Protocol (`sandbox` Trigger)
+- **`sandbox <idea>` Trigger**: Exploratory visual, colour, layout, and cross-hub navigation experiments must NEVER modify live hub production files, `index.html`, or SCORM/ISO/DMG packages.
+  - Visual, theme, and cross-hub navigation experiments are implemented strictly in `GSEA_Global/moodle-preview.html` (excluded from `imsmanifest.xml`) and pushed only to `GSEA_global` for safe live review at `https://powerforcemotiondrive-pixel.github.io/GSEA_global/moodle-preview.html`.
+  - Deep single-hub content or logic experiments are staged on a standalone preview file or local Git branch, leaving `main` untouched.
+- **Promotion Gate**: Only after explicit user review and approval (`PX` / *"apply to live"*) are approved changes ported into the real hub source files, rebuilt (`npm run package`), and pushed.
+
 ---
 
 ## 2. Standard Development & Verification Commands
