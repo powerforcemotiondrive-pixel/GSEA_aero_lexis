@@ -2,14 +2,14 @@
 
 /* Cockpit Deck Chassis & Technical Background */
 body {
-  background-color: #f1f5f9;
-  background-image: radial-gradient(rgba(15, 23, 42, 0.085) 1.25px, transparent 1.25px);
+  background-color: #f0f9ff;
+  background-image: radial-gradient(rgba(3, 105, 161, 0.085) 1.25px, transparent 1.25px);
   background-size: 20px 20px;
   background-attachment: fixed;
 }
 
 .textured-header {
-  background-color: #1e293b;
+  background-color: #0369a1;
   background-image:
     radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 75%),
     linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),

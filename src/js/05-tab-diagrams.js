@@ -342,7 +342,7 @@
     var targetHs = diag.hotspots.find(function (h) { return h.id === spotterTargetId; });
 
     var switcher = '<div class="flex flex-wrap gap-2">' + diagrams.map(function (dg, idx) {
-      var cls = idx === activeDiagramIdx ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+      var cls = idx === activeDiagramIdx ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
       return '<button type="button" onclick="window.selectDiagramIdx(' + idx + ')" class="px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ' + cls + '">' + (idx + 1) + '. ' + window.escHtml(dg.title) + '</button>';
     }).join('') + '</div>';
 
@@ -351,25 +351,25 @@
       var targetBlock = allLocated
         ? '<div class="text-sm font-black text-emerald-800">All ' + totalHotspots + ' hotspots located on this blueprint!</div>'
         : '<div>' +
-            '<div class="font-mono text-[10.5px] font-bold text-amber-800 uppercase">Spotter Test Mode</div>' +
-            '<div class="text-sm font-black text-slate-900">Click the pin for: <span class="text-amber-700">' + window.escHtml(targetHs ? targetHs.label : '') + '</span></div>' +
+            '<div class="font-mono text-[10.5px] font-bold text-sky-800 uppercase">Spotter Test Mode</div>' +
+            '<div class="text-sm font-black text-slate-900">Click the pin for: <span class="text-sky-700">' + window.escHtml(targetHs ? targetHs.label : '') + '</span></div>' +
             (targetHs ? '<p class="text-xs text-slate-600 mt-0.5">Clue: ' + window.escHtml(targetHs.summary) + '</p>' : '') +
             (showSpotterHint && targetHs
-              ? '<p class="text-xs text-amber-900 bg-amber-100/70 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-1.5"><strong>Extra Hint:</strong> ' + window.escHtml(targetHs.operationalNote) + ' (Key collocation: <span class="font-mono font-bold">' + window.escHtml(targetHs.collocation) + '</span>)</p>'
+              ? '<p class="text-xs text-sky-900 bg-sky-100/70 border border-sky-200 rounded-lg px-2.5 py-1.5 mt-1.5"><strong>Extra Hint:</strong> ' + window.escHtml(targetHs.operationalNote) + ' (Key collocation: <span class="font-mono font-bold">' + window.escHtml(targetHs.collocation) + '</span>)</p>'
               : '') +
           '</div>';
 
-      var bannerBoxCls = allLocated ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200';
+      var bannerBoxCls = allLocated ? 'bg-emerald-50 border-emerald-200' : 'bg-sky-50 border-sky-200';
       var hintBtnLabel = showSpotterHint ? 'Hide Hint' : 'Show Hint';
       banner = '<div class="p-4 rounded-xl border flex flex-wrap items-center justify-between gap-3 ' + bannerBoxCls + '">' +
         targetBlock +
         '<div class="flex flex-wrap items-center gap-2">' +
           '<span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-800">' + locatedCount + ' / ' + totalHotspots + ' Located</span>' +
           (!allLocated
-            ? '<button type="button" onclick="window.toggleSpotterHint()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-xs font-bold text-amber-900 cursor-pointer">' + hintBtnLabel + '</button>'
+            ? '<button type="button" onclick="window.toggleSpotterHint()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 border border-sky-300 text-xs font-bold text-sky-900 cursor-pointer">' + hintBtnLabel + '</button>'
             : '') +
           '<button type="button" onclick="window.resetDiagramSpotter()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700 cursor-pointer">Reset Diagram</button>' +
-          (spotterFeedback ? '<span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-white border border-amber-300 text-slate-900">' + window.escHtml(spotterFeedback) + '</span>' : '') +
+          (spotterFeedback ? '<span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-white border border-sky-300 text-slate-900">' + window.escHtml(spotterFeedback) + '</span>' : '') +
         '</div>' +
       '</div>';
     } else {
@@ -380,8 +380,8 @@
       var isAct = !isSpotter && activeHotspotId === h.id;
       var isHit = isSpotter && !!window.AERO_PROGRESS.diagramSpotter[h.id];
       var pinCls = isAct
-        ? 'bg-amber-500 text-white border-white scale-110 ring-4 ring-amber-400/40 z-20'
-        : (isHit ? 'bg-emerald-500 text-white border-white z-10' : 'bg-sky-500 text-white border-white hover:bg-amber-500 z-10');
+        ? 'bg-sky-500 text-white border-white scale-110 ring-4 ring-sky-400/40 z-20'
+        : (isHit ? 'bg-emerald-500 text-white border-white z-10' : 'bg-sky-500 text-white border-white hover:bg-sky-500 z-10');
       var pinTitle = isSpotter ? 'Hotspot #' + (hIdx + 1) : window.escHtml(h.label);
       return '<button type="button" onclick="window.clickHotspot(\'' + h.id + '\', \'' + tab + '\')" style="left:' + h.x + '%;top:' + h.y + '%;" title="' + pinTitle + '" class="hotspot-pin absolute w-6 h-6 sm:w-7 sm:h-7 rounded-full border-2 font-mono text-[10px] sm:text-[11px] font-black shadow-md flex items-center justify-center cursor-pointer transition-all ' + pinCls + '">' + (hIdx + 1) + '</button>';
     }).join('');
@@ -393,8 +393,8 @@
             diag.hotspots.map(function (h, hIdx) {
               var isSel = activeHotspotId === h.id;
               var legCls = isSel
-                ? 'bg-amber-600 text-white border-amber-600'
-                : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400 hover:bg-amber-50/40';
+                ? 'bg-sky-600 text-white border-sky-600'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-sky-400 hover:bg-sky-50/40';
               return '<button type="button" onclick="window.clickHotspot(\'' + h.id + '\', \'explore\')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer transition-colors ' + legCls + '">' +
                 '<span class="font-mono mr-1">#' + (hIdx + 1) + '</span>' + window.escHtml(h.label) +
               '</button>';
@@ -415,7 +415,7 @@
           '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">' + window.escHtml(selectedHs.summary) + '</p>' +
           '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">' +
             '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700"><strong>Operational Note:</strong> ' + window.escHtml(selectedHs.operationalNote) + '</div>' +
-            '<div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-amber-950"><strong>Key Collocation:</strong> <span class="font-mono font-bold">' + window.escHtml(selectedHs.collocation) + '</span></div>' +
+            '<div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200 text-xs text-sky-950"><strong>Key Collocation:</strong> <span class="font-mono font-bold">' + window.escHtml(selectedHs.collocation) + '</span></div>' +
           '</div>' +
         '</div>'
       : '';

@@ -23,37 +23,37 @@
     <!-- 690px Split-Screen Cockpit Deck Container -->
     <div id="deck-canvas" class="moodle-deck-canvas bg-white rounded-2xl shadow-xl border border-slate-300 flex flex-col overflow-hidden">
 
-      <!-- Precision CAD Micro-Grid Header -->
-      <header id="deck-header" class="textured-header text-white px-4 py-3.5 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-900 shrink-0">
+      <!-- Precision CAD Micro-Grid Header (Sky / Aviation Blue Theme) -->
+      <header id="deck-header" class="textured-header text-white px-4 py-3.5 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 border-b border-sky-950 shrink-0">
         <div class="flex items-center space-x-3 sm:space-x-4 min-w-0">
-          <div class="bg-amber-600 p-2.5 rounded-lg text-white shadow-md flex items-center justify-center shrink-0">
+          <div class="bg-sky-500 p-2.5 rounded-lg text-white shadow-md flex items-center justify-center shrink-0">
             <svg width="20" height="20" class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
             </svg>
           </div>
           <div class="flex flex-col justify-center min-w-0">
             <h1 class="text-[13.5px] sm:text-[15px] font-bold text-white tracking-wide uppercase leading-tight truncate">ENAC GSEA AERO LEXIS (AVIA-204)</h1>
-            <p id="deck-subtitle" class="text-[11.5px] sm:text-[12px] font-medium text-slate-300 truncate mt-0.5">Student Self-Study Guide &amp; Navigation Overview</p>
+            <p id="deck-subtitle" class="text-[11.5px] sm:text-[12px] font-medium text-sky-100/90 truncate mt-0.5">Student Self-Study Guide &amp; Navigation Overview</p>
           </div>
         </div>
 
         <div class="flex items-center space-x-2 flex-wrap">
-          <span id="header-mastery-pill" class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-900/90 border border-white/15 text-emerald-300">Mastery: 0%</span>
-          <button type="button" onclick="window.openCardDrawer(12, 'progress')" class="flex items-center space-x-1.5 bg-slate-900 hover:bg-slate-950 text-slate-100 px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-xs border border-black/40 cursor-pointer transition-colors">
+          <span id="header-mastery-pill" class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-sky-950/90 border border-white/15 text-sky-200">Mastery: 0%</span>
+          <button type="button" onclick="window.openCardDrawer(12, 'progress')" class="flex items-center space-x-1.5 bg-sky-950 hover:bg-sky-900 text-sky-50 px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-xs border border-black/30 cursor-pointer transition-colors">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
             <span>Progress &amp; Exam</span>
           </button>
-          <span id="counter-badge" class="text-xs font-medium text-white bg-slate-900 px-2.5 py-1 rounded-md border border-black/40 shadow-xs">1 of 13</span>
-          <button id="prev-btn" type="button" onclick="window.stepDeck(-1)" class="bg-slate-900 hover:bg-slate-950 text-slate-100 px-3 py-1.5 rounded-lg font-semibold text-xs border border-black/40 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors">Previous</button>
-          <button id="next-btn" type="button" onclick="window.stepDeck(1)" class="bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-1.5 rounded-lg font-semibold text-xs disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors">Next</button>
+          <span id="counter-badge" class="text-xs font-medium text-white bg-sky-950 px-2.5 py-1 rounded-md border border-black/30 shadow-xs">1 of 13</span>
+          <button id="prev-btn" type="button" onclick="window.stepDeck(-1)" class="bg-sky-950 hover:bg-sky-900 text-sky-50 px-3 py-1.5 rounded-lg font-semibold text-xs border border-black/30 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors">Previous</button>
+          <button id="next-btn" type="button" onclick="window.stepDeck(1)" class="bg-sky-500 hover:bg-sky-400 text-white px-3.5 py-1.5 rounded-lg font-semibold text-xs disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors">Next</button>
         </div>
       </header>
 
       <!-- Flight Deck Navigation Ribbon -->
-      <nav id="flight-deck-ribbon" class="bg-slate-800 text-white px-3 sm:px-5 py-2 border-b border-slate-950 flex items-center justify-between gap-2 shrink-0 overflow-x-auto no-scrollbar">
+      <nav id="flight-deck-ribbon" class="bg-sky-950 text-white px-3 sm:px-5 py-2 border-b border-black/35 flex items-center justify-between gap-2 shrink-0 overflow-x-auto no-scrollbar">
         <div class="flex items-center gap-1.5 shrink-0">
-          <span class="text-[10px] font-black uppercase tracking-wider text-slate-300 hidden sm:inline mr-1">Section:</span>
-          <div class="inline-flex items-center bg-black/40 p-0.5 rounded-lg border border-white/15" role="tablist" aria-label="Hub Sections">
+          <span class="text-[10px] font-black uppercase tracking-wider text-sky-200/80 hidden sm:inline mr-1">Section:</span>
+          <div class="inline-flex items-center bg-black/35 p-0.5 rounded-lg border border-white/15" role="tablist" aria-label="Hub Sections">
             <button id="sec-btn-start" type="button" onclick="window.jumpSection('start')" class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors">Start</button>
             <button id="sec-btn-domains" type="button" onclick="window.jumpSection('domains')" class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors">Domains (01–09)</button>
             <button id="sec-btn-labs" type="button" onclick="window.jumpSection('labs')" class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors">Labs &amp; Exam (10–12)</button>
@@ -61,14 +61,14 @@
         </div>
 
         <div class="hidden md:flex items-center justify-center shrink-0">
-          <a href="https://e-campus.enac.fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 border border-white/15 hover:border-white/35 text-[10.5px] font-mono font-black tracking-wider text-slate-100 uppercase no-underline transition-colors" title="Return to ENAC e-Campus">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          <a href="https://e-campus.enac.fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/35 border border-white/15 hover:border-white/35 text-[10.5px] font-mono font-black tracking-wider text-sky-50 uppercase no-underline transition-colors" title="Return to ENAC e-Campus">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
             <span>GSEA AERO LEXIS</span>
           </a>
         </div>
 
         <div class="flex items-center gap-2 shrink-0 min-w-[190px] sm:w-64">
-          <input id="global-lex-search" type="search" value="" oninput="window.onLexiconSearch(this.value)" placeholder="Search 306 terms..." class="w-full px-3 py-1 rounded-lg border border-white/20 bg-black/35 text-xs text-white placeholder-slate-400 focus:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-amber-400">
+          <input id="global-lex-search" type="search" value="" oninput="window.onLexiconSearch(this.value)" placeholder="Search 306 terms..." class="w-full px-3 py-1 rounded-lg border border-white/20 bg-black/30 text-xs text-white placeholder-sky-200/60 focus:bg-sky-950 focus:outline-none focus:ring-1 focus:ring-sky-400">
         </div>
       </nav>
 
@@ -87,12 +87,12 @@
       </div>
 
       <!-- Compact Offline SCORM Status Footer -->
-      <footer class="bg-slate-900 text-slate-400 px-4 sm:px-6 py-2 border-t border-black/40 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
+      <footer class="bg-sky-950 text-sky-200/80 px-4 sm:px-6 py-2 border-t border-black/35 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span>ENAC GSEA Aero Lexis &bull; SCORM 1.2 Offline Ready (75% Mastery Benchmark)</span>
         </div>
-        <div class="font-mono text-[10px] text-slate-400">&larr; / &rarr; Step Cards &bull; ESC Close Drawer &bull; Phil PARRIS</div>
+        <div class="font-mono text-[10px] text-sky-200/75">&larr; / &rarr; Step Cards &bull; ESC Close Drawer &bull; Phil PARRIS</div>
       </footer>
     </div>
   </div>
@@ -102,7 +102,7 @@
   <aside id="drawer-panel" class="hidden fixed inset-y-0 right-0 w-full max-w-[1140px] bg-slate-50 z-50 shadow-2xl flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <div class="textured-header text-white px-4 sm:px-6 py-3.5 border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span id="drawer-tag" class="font-mono text-[10.5px] font-bold tracking-wider uppercase px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 shrink-0">CARD 01</span>
+        <span id="drawer-tag" class="font-mono text-[10.5px] font-bold tracking-wider uppercase px-2.5 py-1 rounded bg-sky-400/20 text-sky-200 border border-sky-300/40 shrink-0">CARD 01</span>
         <h2 id="drawer-title" class="text-sm sm:text-base font-bold text-white truncate">Module</h2>
       </div>
       <div class="flex items-center gap-2 shrink-0">

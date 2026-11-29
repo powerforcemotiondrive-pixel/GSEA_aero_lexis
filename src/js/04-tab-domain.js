@@ -511,7 +511,7 @@
       '<div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">' +
         '<div>' +
           '<div class="flex items-center gap-2">' +
-            '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">' + window.escHtml(report.documentType) + '</span>' +
+            '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">' + window.escHtml(report.documentType) + '</span>' +
             '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">' + window.escHtml(report.cefrLevel) + '</span>' +
           '</div>' +
           '<h4 class="text-sm sm:text-base font-black text-slate-900 mt-1">' + window.escHtml(report.title) + '</h4>' +
@@ -532,7 +532,7 @@
         : '') +
       '<div class="flex items-center gap-2">' +
         (!isChecked
-          ? '<button type="button" onclick="window.checkGapReport(\'' + report.id + '\', \'' + scopeKey + '\')" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Check Report Answers</button>'
+          ? '<button type="button" onclick="window.checkGapReport(\'' + report.id + '\', \'' + scopeKey + '\')" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Check Report Answers</button>'
           : '<button type="button" onclick="window.resetGapReport(\'' + report.id + '\')" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer">Try Report Again</button>') +
       '</div>' +
     '</div>';
@@ -555,7 +555,7 @@
       if (sp.checked) {
         inputCls = isOk ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-rose-400 bg-rose-50 text-rose-900';
       } else if (sp.activeBlankIdx === idx) {
-        inputCls = 'border-amber-500 bg-amber-50/40 text-slate-900 ring-1 ring-amber-400';
+        inputCls = 'border-sky-500 bg-sky-50/40 text-slate-900 ring-1 ring-sky-400';
       }
       var rowBorder = 'border-slate-200/90 bg-slate-50/50';
       if (sp.checked) {
@@ -584,8 +584,8 @@
         return window.normAeroAns(sp.values[k]) === window.normAeroAns(w);
       });
       var btnCls = used
-        ? 'bg-amber-100 text-amber-900 border-amber-300'
-        : 'bg-white text-slate-800 border-slate-200 hover:border-amber-400 hover:bg-amber-50/40';
+        ? 'bg-sky-100 text-sky-900 border-sky-300'
+        : 'bg-white text-slate-800 border-slate-200 hover:border-sky-400 hover:bg-sky-50/40';
       var disAttr = sp.checked ? 'disabled ' : '';
       return '<button type="button" onclick="window.fillSprintWord(\'' + domId + '\', ' + wIdx + ')" ' + disAttr + 'class="px-2.5 py-1 rounded-lg border text-xs font-bold cursor-pointer transition-colors ' + btnCls + '">' + window.escHtml(w) + '</button>';
     }).join('');
@@ -594,7 +594,7 @@
     return '<div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs space-y-4">' +
       '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">' +
         '<div>' +
-          '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">DYNAMIC REVISION SPRINT</span>' +
+          '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">DYNAMIC REVISION SPRINT</span>' +
           '<h4 class="text-sm sm:text-base font-black text-slate-900 mt-1">Context Sentence Gap-Fill Sprint</h4>' +
           '<p class="text-xs text-slate-500">Click any Word Bank term to fill the active sentence blank, or type your answer directly.</p>' +
         '</div>' +
@@ -610,8 +610,8 @@
         : '') +
       '<div class="flex items-center gap-2">' +
         (!sp.checked
-          ? '<button type="button" onclick="window.checkGapSprint(\'' + domId + '\')" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Check Sprint Answers</button>'
-          : '<button type="button" onclick="window.startGapSprint(\'' + domId + '\')" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Start Another 6-Sentence Sprint</button>') +
+          ? '<button type="button" onclick="window.checkGapSprint(\'' + domId + '\')" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Check Sprint Answers</button>'
+          : '<button type="button" onclick="window.startGapSprint(\'' + domId + '\')" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Start Another 6-Sentence Sprint</button>') +
       '</div>' +
     '</div>';
   }
@@ -626,7 +626,7 @@
       var masteredCount = allTerms.filter(function (t) { return !!window.AERO_PROGRESS.masteredTerms[t.id]; }).length;
 
       var filterBtns = ['ALL', 'B1', 'B2', 'C1'].map(function (lvl) {
-        var cls = cefrFilter === lvl ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+        var cls = cefrFilter === lvl ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
         return '<button type="button" onclick="window.setDomainCefr(\'' + lvl + '\')" class="px-3 py-1 rounded-full border text-xs font-bold cursor-pointer ' + cls + '">' + lvl + '</button>';
       }).join('');
 
@@ -648,7 +648,7 @@
                   '<div>' +
                     '<h4 class="text-sm font-black text-slate-900">' + window.escHtml(t.term) + '</h4>' +
                     '<div class="flex items-center gap-1.5 mt-1">' +
-                      '<span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">' + window.escHtml(t.cefrLevel) + '</span>' +
+                      '<span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">' + window.escHtml(t.cefrLevel) + '</span>' +
                       '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">' + window.escHtml(t.partOfSpeech) + '</span>' +
                     '</div>' +
                   '</div>' +
@@ -674,8 +674,8 @@
     if (tab === 'quiz') {
       var quizzes = (d.quizzes || []).filter(function (q) { return q.domain === domId; });
       var qMode = quizModeByDomain[domId] || 'curated';
-      var curatedBtnCls = qMode === 'curated' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
-      var genBtnCls = qMode === 'generator' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+      var curatedBtnCls = qMode === 'curated' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+      var genBtnCls = qMode === 'generator' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
 
       if (qMode === 'generator' && !dynQuizByDomain[domId]) {
         dynQuizByDomain[domId] = buildDynQuizForDomain(domId);
@@ -708,13 +708,13 @@
             var answered = typeof picked === 'number';
             return '<div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs space-y-3">' +
               '<div class="flex items-center justify-between gap-2">' +
-                '<span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">REVISION Q' + (qIdx + 1) + ' &bull; ' + window.escHtml(q.qType) + ' &bull; ' + window.escHtml(q.cefrLevel) + '</span>' +
+                '<span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">REVISION Q' + (qIdx + 1) + ' &bull; ' + window.escHtml(q.qType) + ' &bull; ' + window.escHtml(q.cefrLevel) + '</span>' +
                 '<span class="font-mono text-[11px] text-slate-500">' + (answered ? 'Answer: ' + window.escHtml(q.targetTerm) : 'Pick 1 option') + '</span>' +
               '</div>' +
               '<p class="text-sm font-bold text-slate-900 leading-relaxed">' + window.escHtml(q.prompt) + '</p>' +
               '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
                 q.options.map(function (opt, oIdx) {
-                  var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-400';
+                  var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
                   if (answered) {
                     if (oIdx === q.correctIndex) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
                     else if (oIdx === picked) cls = 'bg-rose-50 border-rose-400 text-rose-900';
@@ -741,13 +741,13 @@
           var answered = typeof picked === 'number';
           return '<div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs space-y-3">' +
             '<div class="flex items-center justify-between gap-2">' +
-              '<span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">SCENARIO ' + (qIdx + 1) + ' &bull; ' + window.escHtml(q.cefrLevel) + '</span>' +
+              '<span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">SCENARIO ' + (qIdx + 1) + ' &bull; ' + window.escHtml(q.cefrLevel) + '</span>' +
               '<span class="font-mono text-[11px] text-slate-500">Target: ' + window.escHtml(q.targetTerm) + '</span>' +
             '</div>' +
             '<p class="text-sm font-bold text-slate-900 leading-relaxed">' + window.escHtml(q.prompt) + '</p>' +
             '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
               q.options.map(function (opt, oIdx) {
-                var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-400';
+                var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
                 if (answered) {
                   if (oIdx === q.correctIndex) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
                   else if (oIdx === picked) cls = 'bg-rose-50 border-rose-400 text-rose-900';
@@ -767,8 +767,8 @@
     if (tab === 'collocations') {
       var cols = (d.collocations || []).filter(function (c) { return c.domain === domId; });
       var cMode = colModeByDomain[domId] || 'game';
-      var gameBtnCls = cMode === 'game' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
-      var cardsBtnCls = cMode === 'cards' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+      var gameBtnCls = cMode === 'game' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+      var cardsBtnCls = cMode === 'cards' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
 
       if (cMode === 'game' && !colGameByDomain[domId]) {
         colGameByDomain[domId] = buildCollocationRound(domId);
@@ -795,9 +795,9 @@
         var leftHtml = state.pairs.map(function (p, idx) {
           var isMatched = !!state.matchedIds[idx];
           var isSelected = state.selectedLeft === idx;
-          var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-400';
+          var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
           if (isMatched) cls = 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold';
-          else if (isSelected) cls = 'bg-amber-50 border-amber-500 text-amber-900 ring-1 ring-amber-400 font-bold';
+          else if (isSelected) cls = 'bg-sky-50 border-sky-500 text-sky-900 ring-1 ring-sky-400 font-bold';
           var disAttr = isMatched ? 'disabled ' : '';
           return '<button type="button" onclick="window.pickColLeft(\'' + domId + '\', ' + idx + ')" ' + disAttr + 'class="w-full p-3 rounded-xl border text-left text-xs font-semibold cursor-pointer transition-colors ' + cls + '">' +
             window.escHtml(p.lead) + (isMatched ? ' &rarr; ' + window.escHtml(p.match) : '') +
@@ -809,7 +809,7 @@
           var isMatched = !!state.matchedIds[pairIdx];
           var cls = isMatched
             ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
-            : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-400';
+            : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
           var disAttr = isMatched ? 'disabled ' : '';
           return '<button type="button" onclick="window.pickColRight(\'' + domId + '\', ' + pairIdx + ')" ' + disAttr + 'class="w-full p-3 rounded-xl border text-left text-xs font-semibold cursor-pointer transition-colors ' + cls + '">' +
             window.escHtml(p.match) +
@@ -821,7 +821,7 @@
           var p = state.pairs[idx];
           if (!p) return '';
           return '<div class="p-3 rounded-xl bg-emerald-50/40 border border-emerald-200 text-xs space-y-0.5">' +
-            '<div class="font-black text-slate-900">' + window.escHtml(p.lead) + ' <span class="text-amber-700">' + window.escHtml(p.match) + '</span></div>' +
+            '<div class="font-black text-slate-900">' + window.escHtml(p.lead) + ' <span class="text-sky-700">' + window.escHtml(p.match) + '</span></div>' +
             '<div class="text-slate-600">' + window.escHtml(p.meaning) + '</div>' +
           '</div>';
         }).join('');
@@ -866,7 +866,7 @@
           var done = !!window.AERO_PROGRESS.collocationDone[c.id];
           return '<div class="border rounded-2xl p-4 shadow-2xs space-y-2 ' + (done ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200/90 bg-white') + '">' +
             '<div class="flex items-center justify-between gap-2">' +
-              '<span class="text-sm font-black text-slate-900">' + window.escHtml(c.lead) + ' <span class="text-amber-700">' + window.escHtml(c.match) + '</span></span>' +
+              '<span class="text-sm font-black text-slate-900">' + window.escHtml(c.lead) + ' <span class="text-sky-700">' + window.escHtml(c.match) + '</span></span>' +
               '<button type="button" onclick="window.toggleCollocationPair(\'' + c.id + '\')" class="px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer ' + (done ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 border border-slate-200') + '">' + (done ? 'Practiced ✓' : 'Mark Practiced') + '</button>' +
             '</div>' +
             '<p class="text-xs text-slate-700">' + window.escHtml(c.meaning) + '</p>' +
@@ -884,12 +884,12 @@
       if (activeSelection !== 'sprint' && activeSelection >= reports.length) activeSelection = 0;
 
       var sprintBtnCls = activeSelection === 'sprint'
-        ? 'bg-amber-600 text-white border-amber-600'
+        ? 'bg-sky-600 text-white border-sky-600'
         : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
 
       var switcher = '<div class="flex flex-wrap gap-2">' +
         reports.map(function (r, idx) {
-          var cls = activeSelection === idx ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+          var cls = activeSelection === idx ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
           return '<button type="button" onclick="window.selectDomainGapIdx(\'' + domId + '\', ' + idx + ')" class="px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ' + cls + '">Report ' + (idx + 1) + ': ' + window.escHtml(r.title) + '</button>';
         }).join('') +
         '<button type="button" onclick="window.selectDomainGapIdx(\'' + domId + '\', \'sprint\')" class="px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ' + sprintBtnCls + '">Context Gap-Fill Sprint (6 Sentences)</button>' +
@@ -908,8 +908,8 @@
     if (tab === 'odd') {
       var odds = (d.oddOneOut || []).filter(function (o) { return o.domain === domId; });
       var oMode = oddModeByDomain[domId] || 'curated';
-      var oCurBtnCls = oMode === 'curated' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
-      var oGenBtnCls = oMode === 'generator' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+      var oCurBtnCls = oMode === 'curated' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+      var oGenBtnCls = oMode === 'generator' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
 
       if (oMode === 'generator' && !dynOddByDomain[domId]) {
         dynOddByDomain[domId] = buildDynOddForDomain(domId);
@@ -942,11 +942,11 @@
             var picked = oddPicks[idx];
             var answered = typeof picked === 'number';
             return '<div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs space-y-3">' +
-              '<span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">GENERATED ROUND ' + (idx + 1) + '</span>' +
+              '<span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">GENERATED ROUND ' + (idx + 1) + '</span>' +
               '<p class="text-sm font-bold text-slate-900">Which term does NOT belong to "' + window.escHtml(domTitle) + '"?</p>' +
               '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
                 o.candidates.map(function (cand, cIdx) {
-                  var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-400';
+                  var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
                   if (answered) {
                     if (cIdx === o.oddIndex) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
                     else if (cIdx === picked) cls = 'bg-rose-50 border-rose-400 text-rose-900';
@@ -973,7 +973,7 @@
             '<p class="text-sm font-bold text-slate-900">' + window.escHtml(o.prompt) + '</p>' +
             '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
               o.candidates.map(function (cand, cIdx) {
-                var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-400';
+                var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
                 if (answered) {
                   if (cIdx === o.oddIndex) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
                   else if (cIdx === picked) cls = 'bg-rose-50 border-rose-400 text-rose-900';

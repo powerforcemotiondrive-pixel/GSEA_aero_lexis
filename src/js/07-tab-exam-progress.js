@@ -165,14 +165,14 @@
         bodyEl.innerHTML =
           '<div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-2xs space-y-5">' +
             '<div>' +
-              '<span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">CLOSED-BOOK EXAM ENGINE</span>' +
+              '<span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">CLOSED-BOOK EXAM ENGINE</span>' +
               '<h3 class="text-base sm:text-lg font-black text-slate-900 mt-2">Select an Assessment Format</h3>' +
               '<p class="text-xs text-slate-600">Questions are drawn from all 9 domains and scored immediately against the 75% mastery standard.</p>' +
             '</div>' +
             '<div class="grid grid-cols-1 md:grid-cols-3 gap-4">' +
               '<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 flex flex-col justify-between">' +
                 '<div><h4 class="text-sm font-black text-slate-900">Module Check (15 Q)</h4><p class="text-xs text-slate-600 mt-1">Fast 10-minute diagnostic quiz across core operational terms.</p></div>' +
-                '<button type="button" onclick="window.startTimedExam(15, 10)" class="w-full py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Start 15Q Check</button>' +
+                '<button type="button" onclick="window.startTimedExam(15, 10)" class="w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Start 15Q Check</button>' +
               '</div>' +
               '<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 flex flex-col justify-between">' +
                 '<div><h4 class="text-sm font-black text-slate-900">Mid-Term Test (25 Q)</h4><p class="text-xs text-slate-600 mt-1">18-minute mixed scenario and technical lexicon evaluation.</p></div>' +
@@ -190,16 +190,16 @@
       var mins = Math.floor(Math.max(0, examState.secondsLeft) / 60);
       var secs = Math.max(0, examState.secondsLeft) % 60;
       var timeStr = mins + ':' + (secs < 10 ? '0' : '') + secs;
-      var examBannerCls = examState.scorePct >= 75 ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-950';
+      var examBannerCls = examState.scorePct >= 75 ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-sky-50 border-sky-300 text-sky-950';
       var examBannerMsg = examState.scorePct >= 75 ? 'PASSED (75% Mastery Achieved)' : 'Keep Practicing (Target: 75%)';
 
       bodyEl.innerHTML =
         '<div class="bg-white border border-slate-200/90 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 shadow-xs">' +
           '<div class="font-mono text-xs font-bold text-slate-900">' + window.escHtml(examState.title) + ' &bull; ' + Object.keys(examState.answers).length + ' / ' + examState.questions.length + ' answered</div>' +
           '<div class="flex items-center gap-2">' +
-            (!examState.submitted ? '<span class="font-mono text-xs font-black px-3 py-1 rounded bg-slate-900 text-amber-300" id="exam-timer-readout">' + timeStr + '</span>' : '') +
+            (!examState.submitted ? '<span class="font-mono text-xs font-black px-3 py-1 rounded bg-slate-900 text-sky-300" id="exam-timer-readout">' + timeStr + '</span>' : '') +
             (!examState.submitted
-              ? '<button type="button" onclick="window.submitTimedExam()" class="px-4 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Submit Exam</button>'
+              ? '<button type="button" onclick="window.submitTimedExam()" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Submit Exam</button>'
               : '<button type="button" onclick="window.clearExamState()" class="px-4 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer">New Exam</button>') +
           '</div>' +
         '</div>' +
@@ -216,7 +216,7 @@
                 q.options.map(function (opt, oIdx) {
                   var cls = 'bg-slate-50 border-slate-200 text-slate-800';
                   if (!examState.submitted) {
-                    if (picked === oIdx) cls = 'bg-amber-50 border-amber-500 text-amber-950 font-bold';
+                    if (picked === oIdx) cls = 'bg-sky-50 border-sky-500 text-sky-950 font-bold';
                   } else {
                     if (oIdx === q.correctIndex) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
                     else if (picked === oIdx) cls = 'bg-rose-50 border-rose-400 text-rose-900';
@@ -241,7 +241,7 @@
       '</div>' +
       '<div class="bg-white border border-slate-200/90 rounded-2xl p-5 space-y-4">' +
         '<div class="flex flex-wrap items-center gap-2">' +
-          '<button type="button" onclick="window.copyAeroSummary()" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Copy Summary for Teacher</button>' +
+          '<button type="button" onclick="window.copyAeroSummary()" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Copy Summary for Teacher</button>' +
           '<button type="button" onclick="window.downloadAeroCsv()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer">Download CSV Report</button>' +
           '<button type="button" onclick="window.resetAeroAll()" class="px-4 py-2 rounded-lg bg-white hover:bg-rose-50 border border-slate-300 text-rose-700 text-xs font-bold cursor-pointer sm:ml-auto">Reset Progress</button>' +
           '<span id="aero-copy-toast" class="hidden font-mono text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">Copied!</span>' +

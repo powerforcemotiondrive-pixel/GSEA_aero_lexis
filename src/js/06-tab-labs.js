@@ -60,7 +60,7 @@
       var correct = 0;
 
       var switcher = '<div class="flex flex-wrap gap-2">' + boards.map(function (b, idx) {
-        var cls = idx === activeTriageIdx ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+        var cls = idx === activeTriageIdx ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
         return '<button type="button" onclick="window.selectTriageIdx(' + idx + ')" class="px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ' + cls + '">' + (idx + 1) + '. ' + window.escHtml(b.title) + '</button>';
       }).join('') + '</div>';
 
@@ -99,7 +99,7 @@
           (checked ? '<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">Triage Score: ' + correct + ' / ' + board.items.length + ' (' + Math.round((correct / Math.max(1, board.items.length)) * 100) + '%)</div>' : '') +
           '<div class="flex items-center gap-2">' +
             (!checked
-              ? '<button type="button" onclick="window.checkTriageBoard(\'' + board.id + '\')" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Check Sorting Board</button>'
+              ? '<button type="button" onclick="window.checkTriageBoard(\'' + board.id + '\')" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Check Sorting Board</button>'
               : '<button type="button" onclick="window.resetTriageBoard(\'' + board.id + '\')" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer">Reset Board</button>') +
           '</div>' +
         '</div>';
@@ -113,7 +113,7 @@
           var done = !!window.AERO_PROGRESS.collocationDone[c.id];
           return '<div class="border rounded-2xl p-4 shadow-2xs space-y-1.5 ' + (done ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200/90 bg-white') + '">' +
             '<div class="flex items-center justify-between gap-2">' +
-              '<span class="text-xs font-black text-slate-900">' + window.escHtml(c.lead) + ' <span class="text-amber-700">' + window.escHtml(c.match) + '</span></span>' +
+              '<span class="text-xs font-black text-slate-900">' + window.escHtml(c.lead) + ' <span class="text-sky-700">' + window.escHtml(c.match) + '</span></span>' +
               '<button type="button" onclick="window.toggleCollocationPair(\'' + c.id + '\')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ' + (done ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 border border-slate-200') + '">' + (done ? 'Practiced ✓' : 'Practice') + '</button>' +
             '</div>' +
             '<p class="text-[11px] text-slate-600">' + window.escHtml(c.meaning) + '</p>' +
@@ -128,7 +128,7 @@
       var r = reports[activeLabGapIdx] || reports[0];
       var pills = '<div class="flex flex-wrap gap-1.5">' + reports.map(function (rep, idx) {
         var done = typeof window.AERO_PROGRESS.gapScores[rep.id] === 'number';
-        var cls = idx === activeLabGapIdx ? 'bg-amber-600 text-white border-amber-600' : (done ? 'bg-emerald-50 text-emerald-900 border-emerald-300' : 'bg-white text-slate-700 border-slate-200');
+        var cls = idx === activeLabGapIdx ? 'bg-sky-600 text-white border-sky-600' : (done ? 'bg-emerald-50 text-emerald-900 border-emerald-300' : 'bg-white text-slate-700 border-slate-200');
         return '<button type="button" onclick="window.selectLabGapIdx(' + idx + ')" class="px-2.5 py-1 rounded-lg border text-xs font-bold cursor-pointer ' + cls + '">' + (idx + 1) + '. ' + window.escHtml(rep.title) + '</button>';
       }).join('') + '</div>';
       bodyEl.innerHTML = pills + window.renderGapReportCard(r, 'lab');
@@ -147,7 +147,7 @@
             '<p class="text-xs sm:text-sm font-bold text-slate-900">' + window.escHtml(o.prompt) + '</p>' +
             '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
               o.candidates.map(function (cand, cIdx) {
-                var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-400';
+                var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
                 if (answered) {
                   if (cIdx === o.oddIndex) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
                   else if (cIdx === picked) cls = 'bg-rose-50 border-rose-400 text-rose-900';

@@ -23,9 +23,9 @@
       var btn = map[key];
       if (!btn) return;
       if (key === activeSection) {
-        btn.className = 'px-2.5 py-1 rounded-md text-[11px] font-black cursor-pointer transition-colors bg-amber-600 text-white shadow-xs';
+        btn.className = 'px-2.5 py-1 rounded-md text-[11px] font-black cursor-pointer transition-colors bg-sky-600 text-white shadow-xs';
       } else {
-        btn.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition-colors text-slate-300 hover:text-white hover:bg-white/10';
+        btn.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition-colors text-sky-100/80 hover:text-white hover:bg-white/10';
       }
     });
   }
@@ -37,18 +37,18 @@
     menuEl.innerHTML = cards.map(function (c) {
       var isActive = c.idx === selectedDeckIdx && searchQuery.trim().length < 2;
       var stripCls = isActive
-        ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-        : 'bg-white text-slate-700 border-slate-200 hover:border-amber-400 hover:bg-amber-50/40';
+        ? 'bg-sky-800 text-white border-sky-800 shadow-xs'
+        : 'bg-white text-slate-700 border-slate-200 hover:border-sky-400 hover:bg-sky-50/50';
       var numCls = isActive
-        ? 'bg-amber-500 text-white'
+        ? 'bg-sky-500 text-white'
         : 'bg-slate-100 text-slate-600 border border-slate-200';
       var rightTag = '';
       if (c.kind === 'domain') {
         var m = getDomainMastered(c.domainId);
-        var mCls = isActive ? 'text-emerald-300' : 'text-slate-500';
+        var mCls = isActive ? 'text-sky-200' : 'text-slate-500';
         rightTag = '<span class="font-mono text-[10px] font-bold shrink-0 ' + mCls + '">' + m.done + '/' + m.total + '</span>';
       } else if (c.kind === 'guide') {
-        rightTag = '<span class="font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 shrink-0">START</span>';
+        rightTag = '<span class="font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 shrink-0">START</span>';
       }
       return '<button type="button" onclick="window.selectDeckCard(' + c.idx + ')" class="w-full px-2.5 py-2 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer transition-colors ' + stripCls + '">' +
         '<div class="flex items-center gap-2 min-w-0">' +
@@ -74,14 +74,14 @@
           hits.map(function (t) {
             var domCard = cards.find(function (c) { return c.domainId === t.domain; });
             var openBtn = domCard
-              ? '<button type="button" onclick="window.openDomainFromSearch(' + domCard.idx + ')" class="px-2 py-1 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[10.5px] font-bold text-amber-900 cursor-pointer shrink-0">Open Domain ' + window.escHtml(domCard.cardNum) + '</button>'
+              ? '<button type="button" onclick="window.openDomainFromSearch(' + domCard.idx + ')" class="px-2 py-1 rounded bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[10.5px] font-bold text-sky-900 cursor-pointer shrink-0">Open Domain ' + window.escHtml(domCard.cardNum) + '</button>'
               : '';
             return '<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">' +
               '<div class="flex items-start justify-between gap-2">' +
                 '<div class="min-w-0">' +
                   '<div class="flex items-center gap-1.5 flex-wrap">' +
                     '<strong class="text-xs font-black text-slate-900">' + window.escHtml(t.term) + '</strong>' +
-                    '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">' + window.escHtml(t.cefrLevel) + '</span>' +
+                    '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">' + window.escHtml(t.cefrLevel) + '</span>' +
                     '<span class="font-mono text-[10px] text-slate-500">' + window.escHtml(t.domain) + '</span>' +
                   '</div>' +
                   '<p class="text-[11.5px] text-slate-700 mt-1 leading-snug">' + window.escHtml(t.definition) + '</p>' +
@@ -98,7 +98,7 @@
     return '<div class="space-y-4">' +
       '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">' +
         '<div>' +
-          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">306-Term Lexicon Search</span>' +
+          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-200">306-Term Lexicon Search</span>' +
           '<h2 class="text-lg font-black text-slate-900 mt-1">Instant Matches (' + hits.length + (hits.length === 12 ? '+' : '') + ') for &ldquo;' + window.escHtml(searchQuery) + '&rdquo;</h2>' +
         '</div>' +
         '<button type="button" onclick="window.clearLexiconSearch()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-bold text-slate-800 cursor-pointer">Clear Search</button>' +
@@ -111,7 +111,7 @@
     return '<div class="space-y-4">' +
       '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2">' +
         '<div class="flex flex-wrap items-center justify-between gap-2">' +
-          '<span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">CARD 00 &bull; STUDENT SELF-STUDY GUIDE</span>' +
+          '<span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-200">CARD 00 &bull; STUDENT SELF-STUDY GUIDE</span>' +
           '<span class="font-mono text-[11px] font-bold text-emerald-700">Auto-Saved Offline &amp; in Moodle SCORM</span>' +
         '</div>' +
         '<h2 class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">Welcome to ENAC GSEA Aero Lexis</h2>' +
@@ -121,28 +121,28 @@
       '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
         '<div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1">' +
           '<div class="flex items-center gap-2">' +
-            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-slate-900 text-white">STEP 1</span>' +
+            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-sky-800 text-white">STEP 1</span>' +
             '<h3 class="text-xs sm:text-sm font-black text-slate-900">Study Terms &amp; Pronunciation (Cards 01–09)</h3>' +
           '</div>' +
           '<p class="text-xs text-slate-600 leading-relaxed">Pick any aviation topic in the left <strong>Contents Menu</strong>. Open <em>Lexicon &amp; Audio</em> to read clear definitions, operational sentences, and common word partnerships, then click <strong>Mark Mastered</strong>.</p>' +
         '</div>' +
         '<div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1">' +
           '<div class="flex items-center gap-2">' +
-            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-slate-900 text-white">STEP 2</span>' +
+            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-sky-800 text-white">STEP 2</span>' +
             '<h3 class="text-xs sm:text-sm font-black text-slate-900">Revise Across 4 Active Exercise Tabs</h3>' +
           '</div>' +
           '<p class="text-xs text-slate-600 leading-relaxed">Inside each domain drawer, switch tabs to drill <strong>Scenario Quizzes</strong> (+ 10-question revision generator), <strong>Collocations Match Game</strong>, <strong>Gap-Fill Reports</strong> (+ 6-sentence sprints), and <strong>Odd-One-Out</strong>.</p>' +
         '</div>' +
         '<div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1">' +
           '<div class="flex items-center gap-2">' +
-            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-slate-900 text-white">STEP 3</span>' +
+            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-sky-800 text-white">STEP 3</span>' +
             '<h3 class="text-xs sm:text-sm font-black text-slate-900">Train Visual &amp; Sorting Skills (Cards 10–11)</h3>' +
           '</div>' +
           '<p class="text-xs text-slate-600 leading-relaxed">Use <strong>Technical Blueprint Diagrams (Card 10)</strong> to pinpoint 50 aircraft, apron, engine, weather, and runway parts, and <strong>Operational Labs (Card 11)</strong> for 6 sorting boards.</p>' +
         '</div>' +
         '<div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1">' +
           '<div class="flex items-center gap-2">' +
-            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-slate-900 text-white">STEP 4</span>' +
+            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-sky-800 text-white">STEP 4</span>' +
             '<h3 class="text-xs sm:text-sm font-black text-slate-900">Verify Readiness &amp; Export Report (Card 12)</h3>' +
           '</div>' +
           '<p class="text-xs text-slate-600 leading-relaxed">When ready, take a closed-book <strong>15Q, 25Q, or 40Q Timed Exam</strong> in Card 12. Review explanations for any missed items and export your CSV progress report if required by your teacher.</p>' +
@@ -158,9 +158,9 @@
         '</div>' +
         '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">' +
           '<div class="flex flex-wrap items-center gap-2">' +
-            '<button type="button" onclick="window.selectDeckCard(1)" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer transition-colors">Start with Domain 01: Aircraft &rarr;</button>' +
-            '<button type="button" onclick="window.openCardDrawer(10, \'explore\')" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer transition-colors">Open Visual Blueprints</button>' +
-            '<button type="button" onclick="window.openCardDrawer(12, \'exam\')" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer transition-colors">Take Timed Exam</button>' +
+            '<button type="button" onclick="window.selectDeckCard(1)" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer transition-colors">Start with Domain 01: Aircraft &rarr;</button>' +
+            '<button type="button" onclick="window.openCardDrawer(10, \'explore\')" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-sky-50 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer transition-colors">Open Visual Blueprints</button>' +
+            '<button type="button" onclick="window.openCardDrawer(12, \'exam\')" class="px-3.5 py-2 rounded-lg bg-sky-900 hover:bg-sky-950 text-white text-xs font-bold cursor-pointer transition-colors">Take Timed Exam</button>' +
           '</div>' +
           '<span class="font-mono text-[11px] text-slate-500">Target: 75% Composite Mastery</span>' +
         '</div>' +
@@ -179,7 +179,7 @@
           '<span class="font-mono text-slate-900">' + m.done + ' / ' + m.total + ' Terms (' + pct + '%)</span>' +
         '</div>' +
         '<div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">' +
-          '<div class="h-full bg-amber-600 rounded-full transition-all duration-300" style="width:' + pct + '%"></div>' +
+          '<div class="h-full bg-sky-600 rounded-full transition-all duration-300" style="width:' + pct + '%"></div>' +
         '</div>' +
       '</div>';
     } else {
@@ -232,15 +232,15 @@
       '<div class="flex flex-wrap items-center gap-2">' +
         actions.map(function (act) {
           var cls = act.primary
-            ? 'bg-amber-600 hover:bg-amber-700 text-white border-amber-600'
-            : 'bg-white hover:bg-slate-100 text-slate-800 border-slate-300';
+            ? 'bg-sky-600 hover:bg-sky-700 text-white border-sky-600'
+            : 'bg-white hover:bg-sky-50 text-slate-800 border-slate-300';
           return '<button type="button" onclick="window.openCardDrawer(' + card.idx + ', \'' + act.tab + '\')" class="px-3.5 py-2 rounded-lg border text-xs font-bold cursor-pointer transition-colors ' + cls + '">' + window.escHtml(act.label) + '</button>';
         }).join('') +
       '</div>' +
       '<span class="font-mono text-[11px] font-bold text-slate-500">' + window.escHtml(card.meta) + '</span>' +
     '</div>';
 
-    var tagBadgeCls = (card.color && card.color.badge) ? card.color.badge : 'bg-amber-100 text-amber-900 border-amber-200';
+    var tagBadgeCls = (card.color && card.color.badge) ? card.color.badge : 'bg-sky-100 text-sky-900 border-sky-200';
     return '<div class="flex-1 flex flex-col justify-between gap-4">' +
       '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">' +
         '<div class="p-5 bg-slate-50/75 border border-slate-200/90 rounded-2xl shadow-2xs flex flex-col justify-between space-y-4">' +
@@ -255,12 +255,12 @@
           topicsHtml +
           progressHtml +
         '</div>' +
-        '<div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 min-h-[220px] max-h-[340px]">' +
+        '<div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-sky-950 min-h-[220px] max-h-[340px]">' +
           '<img src="' + window.escHtml(card.image) + '" alt="' + window.escHtml(card.title) + '" class="w-full h-full object-cover">' +
-          '<div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"></div>' +
+          '<div class="absolute inset-0 bg-gradient-to-t from-sky-950/85 via-sky-950/20 to-transparent"></div>' +
           '<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">' +
-            '<span class="font-mono text-[10.5px] font-black px-2.5 py-1 rounded bg-slate-950/85 text-white border border-white/20">CARD ' + window.escHtml(card.cardNum) + '</span>' +
-            '<button type="button" onclick="window.openCardDrawer(' + card.idx + ')" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer transition-colors">Open Workspace &rarr;</button>' +
+            '<span class="font-mono text-[10.5px] font-black px-2.5 py-1 rounded bg-sky-950/90 text-white border border-white/20">CARD ' + window.escHtml(card.cardNum) + '</span>' +
+            '<button type="button" onclick="window.openCardDrawer(' + card.idx + ')" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer transition-colors">Open Workspace &rarr;</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -463,8 +463,8 @@
     if (tabsEl) {
       tabsEl.innerHTML = tabs.map(function (t) {
         var activeCls = activeTab === t.id
-          ? 'bg-slate-900 text-white border-slate-900'
-          : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+          ? 'bg-sky-700 text-white border-sky-700'
+          : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-sky-50';
         return '<button type="button" onclick="window.switchDrawerTab(\'' + t.id + '\')" class="px-3 py-1.5 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ' + activeCls + '">' + window.escHtml(t.label) + '</button>';
       }).join('');
     }

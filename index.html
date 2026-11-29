@@ -31,37 +31,37 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     <!-- 690px Split-Screen Cockpit Deck Container -->
     <div id="deck-canvas" class="moodle-deck-canvas bg-white rounded-2xl shadow-xl border border-slate-300 flex flex-col overflow-hidden">
 
-      <!-- Precision CAD Micro-Grid Header -->
-      <header id="deck-header" class="textured-header text-white px-4 py-3.5 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-900 shrink-0">
+      <!-- Precision CAD Micro-Grid Header (Sky / Aviation Blue Theme) -->
+      <header id="deck-header" class="textured-header text-white px-4 py-3.5 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 border-b border-sky-950 shrink-0">
         <div class="flex items-center space-x-3 sm:space-x-4 min-w-0">
-          <div class="bg-amber-600 p-2.5 rounded-lg text-white shadow-md flex items-center justify-center shrink-0">
+          <div class="bg-sky-500 p-2.5 rounded-lg text-white shadow-md flex items-center justify-center shrink-0">
             <svg width="20" height="20" class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
             </svg>
           </div>
           <div class="flex flex-col justify-center min-w-0">
             <h1 class="text-[13.5px] sm:text-[15px] font-bold text-white tracking-wide uppercase leading-tight truncate">ENAC GSEA AERO LEXIS (AVIA-204)</h1>
-            <p id="deck-subtitle" class="text-[11.5px] sm:text-[12px] font-medium text-slate-300 truncate mt-0.5">Student Self-Study Guide &amp; Navigation Overview</p>
+            <p id="deck-subtitle" class="text-[11.5px] sm:text-[12px] font-medium text-sky-100/90 truncate mt-0.5">Student Self-Study Guide &amp; Navigation Overview</p>
           </div>
         </div>
 
         <div class="flex items-center space-x-2 flex-wrap">
-          <span id="header-mastery-pill" class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-900/90 border border-white/15 text-emerald-300">Mastery: 0%</span>
-          <button type="button" onclick="window.openCardDrawer(12, 'progress')" class="flex items-center space-x-1.5 bg-slate-900 hover:bg-slate-950 text-slate-100 px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-xs border border-black/40 cursor-pointer transition-colors">
+          <span id="header-mastery-pill" class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-sky-950/90 border border-white/15 text-sky-200">Mastery: 0%</span>
+          <button type="button" onclick="window.openCardDrawer(12, 'progress')" class="flex items-center space-x-1.5 bg-sky-950 hover:bg-sky-900 text-sky-50 px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-xs border border-black/30 cursor-pointer transition-colors">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
             <span>Progress &amp; Exam</span>
           </button>
-          <span id="counter-badge" class="text-xs font-medium text-white bg-slate-900 px-2.5 py-1 rounded-md border border-black/40 shadow-xs">1 of 13</span>
-          <button id="prev-btn" type="button" onclick="window.stepDeck(-1)" class="bg-slate-900 hover:bg-slate-950 text-slate-100 px-3 py-1.5 rounded-lg font-semibold text-xs border border-black/40 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors">Previous</button>
-          <button id="next-btn" type="button" onclick="window.stepDeck(1)" class="bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-1.5 rounded-lg font-semibold text-xs disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors">Next</button>
+          <span id="counter-badge" class="text-xs font-medium text-white bg-sky-950 px-2.5 py-1 rounded-md border border-black/30 shadow-xs">1 of 13</span>
+          <button id="prev-btn" type="button" onclick="window.stepDeck(-1)" class="bg-sky-950 hover:bg-sky-900 text-sky-50 px-3 py-1.5 rounded-lg font-semibold text-xs border border-black/30 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors">Previous</button>
+          <button id="next-btn" type="button" onclick="window.stepDeck(1)" class="bg-sky-500 hover:bg-sky-400 text-white px-3.5 py-1.5 rounded-lg font-semibold text-xs disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors">Next</button>
         </div>
       </header>
 
       <!-- Flight Deck Navigation Ribbon -->
-      <nav id="flight-deck-ribbon" class="bg-slate-800 text-white px-3 sm:px-5 py-2 border-b border-slate-950 flex items-center justify-between gap-2 shrink-0 overflow-x-auto no-scrollbar">
+      <nav id="flight-deck-ribbon" class="bg-sky-950 text-white px-3 sm:px-5 py-2 border-b border-black/35 flex items-center justify-between gap-2 shrink-0 overflow-x-auto no-scrollbar">
         <div class="flex items-center gap-1.5 shrink-0">
-          <span class="text-[10px] font-black uppercase tracking-wider text-slate-300 hidden sm:inline mr-1">Section:</span>
-          <div class="inline-flex items-center bg-black/40 p-0.5 rounded-lg border border-white/15" role="tablist" aria-label="Hub Sections">
+          <span class="text-[10px] font-black uppercase tracking-wider text-sky-200/80 hidden sm:inline mr-1">Section:</span>
+          <div class="inline-flex items-center bg-black/35 p-0.5 rounded-lg border border-white/15" role="tablist" aria-label="Hub Sections">
             <button id="sec-btn-start" type="button" onclick="window.jumpSection('start')" class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors">Start</button>
             <button id="sec-btn-domains" type="button" onclick="window.jumpSection('domains')" class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors">Domains (01–09)</button>
             <button id="sec-btn-labs" type="button" onclick="window.jumpSection('labs')" class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors">Labs &amp; Exam (10–12)</button>
@@ -69,14 +69,14 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
         </div>
 
         <div class="hidden md:flex items-center justify-center shrink-0">
-          <a href="https://e-campus.enac.fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 border border-white/15 hover:border-white/35 text-[10.5px] font-mono font-black tracking-wider text-slate-100 uppercase no-underline transition-colors" title="Return to ENAC e-Campus">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          <a href="https://e-campus.enac.fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/35 border border-white/15 hover:border-white/35 text-[10.5px] font-mono font-black tracking-wider text-sky-50 uppercase no-underline transition-colors" title="Return to ENAC e-Campus">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
             <span>GSEA AERO LEXIS</span>
           </a>
         </div>
 
         <div class="flex items-center gap-2 shrink-0 min-w-[190px] sm:w-64">
-          <input id="global-lex-search" type="search" value="" oninput="window.onLexiconSearch(this.value)" placeholder="Search 306 terms..." class="w-full px-3 py-1 rounded-lg border border-white/20 bg-black/35 text-xs text-white placeholder-slate-400 focus:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-amber-400">
+          <input id="global-lex-search" type="search" value="" oninput="window.onLexiconSearch(this.value)" placeholder="Search 306 terms..." class="w-full px-3 py-1 rounded-lg border border-white/20 bg-black/30 text-xs text-white placeholder-sky-200/60 focus:bg-sky-950 focus:outline-none focus:ring-1 focus:ring-sky-400">
         </div>
       </nav>
 
@@ -95,12 +95,12 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       </div>
 
       <!-- Compact Offline SCORM Status Footer -->
-      <footer class="bg-slate-900 text-slate-400 px-4 sm:px-6 py-2 border-t border-black/40 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
+      <footer class="bg-sky-950 text-sky-200/80 px-4 sm:px-6 py-2 border-t border-black/35 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span>ENAC GSEA Aero Lexis &bull; SCORM 1.2 Offline Ready (75% Mastery Benchmark)</span>
         </div>
-        <div class="font-mono text-[10px] text-slate-400">&larr; / &rarr; Step Cards &bull; ESC Close Drawer &bull; Phil PARRIS</div>
+        <div class="font-mono text-[10px] text-sky-200/75">&larr; / &rarr; Step Cards &bull; ESC Close Drawer &bull; Phil PARRIS</div>
       </footer>
     </div>
   </div>
@@ -110,7 +110,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
   <aside id="drawer-panel" class="hidden fixed inset-y-0 right-0 w-full max-w-[1140px] bg-slate-50 z-50 shadow-2xl flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <div class="textured-header text-white px-4 sm:px-6 py-3.5 border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span id="drawer-tag" class="font-mono text-[10.5px] font-bold tracking-wider uppercase px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 shrink-0">CARD 01</span>
+        <span id="drawer-tag" class="font-mono text-[10.5px] font-bold tracking-wider uppercase px-2.5 py-1 rounded bg-sky-400/20 text-sky-200 border border-sky-300/40 shrink-0">CARD 01</span>
         <h2 id="drawer-title" class="text-sm sm:text-base font-bold text-white truncate">Module</h2>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -499,9 +499,9 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       var btn = map[key];
       if (!btn) return;
       if (key === activeSection) {
-        btn.className = 'px-2.5 py-1 rounded-md text-[11px] font-black cursor-pointer transition-colors bg-amber-600 text-white shadow-xs';
+        btn.className = 'px-2.5 py-1 rounded-md text-[11px] font-black cursor-pointer transition-colors bg-sky-600 text-white shadow-xs';
       } else {
-        btn.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition-colors text-slate-300 hover:text-white hover:bg-white/10';
+        btn.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition-colors text-sky-100/80 hover:text-white hover:bg-white/10';
       }
     });
   }
@@ -513,18 +513,18 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     menuEl.innerHTML = cards.map(function (c) {
       var isActive = c.idx === selectedDeckIdx && searchQuery.trim().length < 2;
       var stripCls = isActive
-        ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-        : 'bg-white text-slate-700 border-slate-200 hover:border-amber-400 hover:bg-amber-50/40';
+        ? 'bg-sky-800 text-white border-sky-800 shadow-xs'
+        : 'bg-white text-slate-700 border-slate-200 hover:border-sky-400 hover:bg-sky-50/50';
       var numCls = isActive
-        ? 'bg-amber-500 text-white'
+        ? 'bg-sky-500 text-white'
         : 'bg-slate-100 text-slate-600 border border-slate-200';
       var rightTag = '';
       if (c.kind === 'domain') {
         var m = getDomainMastered(c.domainId);
-        var mCls = isActive ? 'text-emerald-300' : 'text-slate-500';
+        var mCls = isActive ? 'text-sky-200' : 'text-slate-500';
         rightTag = '<span class="font-mono text-[10px] font-bold shrink-0 ' + mCls + '">' + m.done + '/' + m.total + '</span>';
       } else if (c.kind === 'guide') {
-        rightTag = '<span class="font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 shrink-0">START</span>';
+        rightTag = '<span class="font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 shrink-0">START</span>';
       }
       return '<button type="button" onclick="window.selectDeckCard(' + c.idx + ')" class="w-full px-2.5 py-2 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer transition-colors ' + stripCls + '">' +
         '<div class="flex items-center gap-2 min-w-0">' +
@@ -550,14 +550,14 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
           hits.map(function (t) {
             var domCard = cards.find(function (c) { return c.domainId === t.domain; });
             var openBtn = domCard
-              ? '<button type="button" onclick="window.openDomainFromSearch(' + domCard.idx + ')" class="px-2 py-1 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[10.5px] font-bold text-amber-900 cursor-pointer shrink-0">Open Domain ' + window.escHtml(domCard.cardNum) + '</button>'
+              ? '<button type="button" onclick="window.openDomainFromSearch(' + domCard.idx + ')" class="px-2 py-1 rounded bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[10.5px] font-bold text-sky-900 cursor-pointer shrink-0">Open Domain ' + window.escHtml(domCard.cardNum) + '</button>'
               : '';
             return '<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">' +
               '<div class="flex items-start justify-between gap-2">' +
                 '<div class="min-w-0">' +
                   '<div class="flex items-center gap-1.5 flex-wrap">' +
                     '<strong class="text-xs font-black text-slate-900">' + window.escHtml(t.term) + '</strong>' +
-                    '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">' + window.escHtml(t.cefrLevel) + '</span>' +
+                    '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">' + window.escHtml(t.cefrLevel) + '</span>' +
                     '<span class="font-mono text-[10px] text-slate-500">' + window.escHtml(t.domain) + '</span>' +
                   '</div>' +
                   '<p class="text-[11.5px] text-slate-700 mt-1 leading-snug">' + window.escHtml(t.definition) + '</p>' +
@@ -574,7 +574,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     return '<div class="space-y-4">' +
       '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">' +
         '<div>' +
-          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">306-Term Lexicon Search</span>' +
+          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-200">306-Term Lexicon Search</span>' +
           '<h2 class="text-lg font-black text-slate-900 mt-1">Instant Matches (' + hits.length + (hits.length === 12 ? '+' : '') + ') for &ldquo;' + window.escHtml(searchQuery) + '&rdquo;</h2>' +
         '</div>' +
         '<button type="button" onclick="window.clearLexiconSearch()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-bold text-slate-800 cursor-pointer">Clear Search</button>' +
@@ -587,7 +587,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     return '<div class="space-y-4">' +
       '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2">' +
         '<div class="flex flex-wrap items-center justify-between gap-2">' +
-          '<span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">CARD 00 &bull; STUDENT SELF-STUDY GUIDE</span>' +
+          '<span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-200">CARD 00 &bull; STUDENT SELF-STUDY GUIDE</span>' +
           '<span class="font-mono text-[11px] font-bold text-emerald-700">Auto-Saved Offline &amp; in Moodle SCORM</span>' +
         '</div>' +
         '<h2 class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">Welcome to ENAC GSEA Aero Lexis</h2>' +
@@ -597,28 +597,28 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
         '<div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1">' +
           '<div class="flex items-center gap-2">' +
-            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-slate-900 text-white">STEP 1</span>' +
+            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-sky-800 text-white">STEP 1</span>' +
             '<h3 class="text-xs sm:text-sm font-black text-slate-900">Study Terms &amp; Pronunciation (Cards 01–09)</h3>' +
           '</div>' +
           '<p class="text-xs text-slate-600 leading-relaxed">Pick any aviation topic in the left <strong>Contents Menu</strong>. Open <em>Lexicon &amp; Audio</em> to read clear definitions, operational sentences, and common word partnerships, then click <strong>Mark Mastered</strong>.</p>' +
         '</div>' +
         '<div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1">' +
           '<div class="flex items-center gap-2">' +
-            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-slate-900 text-white">STEP 2</span>' +
+            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-sky-800 text-white">STEP 2</span>' +
             '<h3 class="text-xs sm:text-sm font-black text-slate-900">Revise Across 4 Active Exercise Tabs</h3>' +
           '</div>' +
           '<p class="text-xs text-slate-600 leading-relaxed">Inside each domain drawer, switch tabs to drill <strong>Scenario Quizzes</strong> (+ 10-question revision generator), <strong>Collocations Match Game</strong>, <strong>Gap-Fill Reports</strong> (+ 6-sentence sprints), and <strong>Odd-One-Out</strong>.</p>' +
         '</div>' +
         '<div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1">' +
           '<div class="flex items-center gap-2">' +
-            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-slate-900 text-white">STEP 3</span>' +
+            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-sky-800 text-white">STEP 3</span>' +
             '<h3 class="text-xs sm:text-sm font-black text-slate-900">Train Visual &amp; Sorting Skills (Cards 10–11)</h3>' +
           '</div>' +
           '<p class="text-xs text-slate-600 leading-relaxed">Use <strong>Technical Blueprint Diagrams (Card 10)</strong> to pinpoint 50 aircraft, apron, engine, weather, and runway parts, and <strong>Operational Labs (Card 11)</strong> for 6 sorting boards.</p>' +
         '</div>' +
         '<div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1">' +
           '<div class="flex items-center gap-2">' +
-            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-slate-900 text-white">STEP 4</span>' +
+            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-sky-800 text-white">STEP 4</span>' +
             '<h3 class="text-xs sm:text-sm font-black text-slate-900">Verify Readiness &amp; Export Report (Card 12)</h3>' +
           '</div>' +
           '<p class="text-xs text-slate-600 leading-relaxed">When ready, take a closed-book <strong>15Q, 25Q, or 40Q Timed Exam</strong> in Card 12. Review explanations for any missed items and export your CSV progress report if required by your teacher.</p>' +
@@ -634,9 +634,9 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
         '</div>' +
         '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">' +
           '<div class="flex flex-wrap items-center gap-2">' +
-            '<button type="button" onclick="window.selectDeckCard(1)" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer transition-colors">Start with Domain 01: Aircraft &rarr;</button>' +
-            '<button type="button" onclick="window.openCardDrawer(10, \'explore\')" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer transition-colors">Open Visual Blueprints</button>' +
-            '<button type="button" onclick="window.openCardDrawer(12, \'exam\')" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer transition-colors">Take Timed Exam</button>' +
+            '<button type="button" onclick="window.selectDeckCard(1)" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer transition-colors">Start with Domain 01: Aircraft &rarr;</button>' +
+            '<button type="button" onclick="window.openCardDrawer(10, \'explore\')" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-sky-50 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer transition-colors">Open Visual Blueprints</button>' +
+            '<button type="button" onclick="window.openCardDrawer(12, \'exam\')" class="px-3.5 py-2 rounded-lg bg-sky-900 hover:bg-sky-950 text-white text-xs font-bold cursor-pointer transition-colors">Take Timed Exam</button>' +
           '</div>' +
           '<span class="font-mono text-[11px] text-slate-500">Target: 75% Composite Mastery</span>' +
         '</div>' +
@@ -655,7 +655,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
           '<span class="font-mono text-slate-900">' + m.done + ' / ' + m.total + ' Terms (' + pct + '%)</span>' +
         '</div>' +
         '<div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">' +
-          '<div class="h-full bg-amber-600 rounded-full transition-all duration-300" style="width:' + pct + '%"></div>' +
+          '<div class="h-full bg-sky-600 rounded-full transition-all duration-300" style="width:' + pct + '%"></div>' +
         '</div>' +
       '</div>';
     } else {
@@ -708,15 +708,15 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       '<div class="flex flex-wrap items-center gap-2">' +
         actions.map(function (act) {
           var cls = act.primary
-            ? 'bg-amber-600 hover:bg-amber-700 text-white border-amber-600'
-            : 'bg-white hover:bg-slate-100 text-slate-800 border-slate-300';
+            ? 'bg-sky-600 hover:bg-sky-700 text-white border-sky-600'
+            : 'bg-white hover:bg-sky-50 text-slate-800 border-slate-300';
           return '<button type="button" onclick="window.openCardDrawer(' + card.idx + ', \'' + act.tab + '\')" class="px-3.5 py-2 rounded-lg border text-xs font-bold cursor-pointer transition-colors ' + cls + '">' + window.escHtml(act.label) + '</button>';
         }).join('') +
       '</div>' +
       '<span class="font-mono text-[11px] font-bold text-slate-500">' + window.escHtml(card.meta) + '</span>' +
     '</div>';
 
-    var tagBadgeCls = (card.color && card.color.badge) ? card.color.badge : 'bg-amber-100 text-amber-900 border-amber-200';
+    var tagBadgeCls = (card.color && card.color.badge) ? card.color.badge : 'bg-sky-100 text-sky-900 border-sky-200';
     return '<div class="flex-1 flex flex-col justify-between gap-4">' +
       '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">' +
         '<div class="p-5 bg-slate-50/75 border border-slate-200/90 rounded-2xl shadow-2xs flex flex-col justify-between space-y-4">' +
@@ -731,12 +731,12 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
           topicsHtml +
           progressHtml +
         '</div>' +
-        '<div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 min-h-[220px] max-h-[340px]">' +
+        '<div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-sky-950 min-h-[220px] max-h-[340px]">' +
           '<img src="' + window.escHtml(card.image) + '" alt="' + window.escHtml(card.title) + '" class="w-full h-full object-cover">' +
-          '<div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"></div>' +
+          '<div class="absolute inset-0 bg-gradient-to-t from-sky-950/85 via-sky-950/20 to-transparent"></div>' +
           '<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">' +
-            '<span class="font-mono text-[10.5px] font-black px-2.5 py-1 rounded bg-slate-950/85 text-white border border-white/20">CARD ' + window.escHtml(card.cardNum) + '</span>' +
-            '<button type="button" onclick="window.openCardDrawer(' + card.idx + ')" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer transition-colors">Open Workspace &rarr;</button>' +
+            '<span class="font-mono text-[10.5px] font-black px-2.5 py-1 rounded bg-sky-950/90 text-white border border-white/20">CARD ' + window.escHtml(card.cardNum) + '</span>' +
+            '<button type="button" onclick="window.openCardDrawer(' + card.idx + ')" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer transition-colors">Open Workspace &rarr;</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -939,8 +939,8 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     if (tabsEl) {
       tabsEl.innerHTML = tabs.map(function (t) {
         var activeCls = activeTab === t.id
-          ? 'bg-slate-900 text-white border-slate-900'
-          : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+          ? 'bg-sky-700 text-white border-sky-700'
+          : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-sky-50';
         return '<button type="button" onclick="window.switchDrawerTab(\'' + t.id + '\')" class="px-3 py-1.5 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ' + activeCls + '">' + window.escHtml(t.label) + '</button>';
       }).join('');
     }
@@ -1477,7 +1477,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       '<div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">' +
         '<div>' +
           '<div class="flex items-center gap-2">' +
-            '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">' + window.escHtml(report.documentType) + '</span>' +
+            '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">' + window.escHtml(report.documentType) + '</span>' +
             '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">' + window.escHtml(report.cefrLevel) + '</span>' +
           '</div>' +
           '<h4 class="text-sm sm:text-base font-black text-slate-900 mt-1">' + window.escHtml(report.title) + '</h4>' +
@@ -1498,7 +1498,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
         : '') +
       '<div class="flex items-center gap-2">' +
         (!isChecked
-          ? '<button type="button" onclick="window.checkGapReport(\'' + report.id + '\', \'' + scopeKey + '\')" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Check Report Answers</button>'
+          ? '<button type="button" onclick="window.checkGapReport(\'' + report.id + '\', \'' + scopeKey + '\')" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Check Report Answers</button>'
           : '<button type="button" onclick="window.resetGapReport(\'' + report.id + '\')" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer">Try Report Again</button>') +
       '</div>' +
     '</div>';
@@ -1521,7 +1521,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       if (sp.checked) {
         inputCls = isOk ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-rose-400 bg-rose-50 text-rose-900';
       } else if (sp.activeBlankIdx === idx) {
-        inputCls = 'border-amber-500 bg-amber-50/40 text-slate-900 ring-1 ring-amber-400';
+        inputCls = 'border-sky-500 bg-sky-50/40 text-slate-900 ring-1 ring-sky-400';
       }
       var rowBorder = 'border-slate-200/90 bg-slate-50/50';
       if (sp.checked) {
@@ -1550,8 +1550,8 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
         return window.normAeroAns(sp.values[k]) === window.normAeroAns(w);
       });
       var btnCls = used
-        ? 'bg-amber-100 text-amber-900 border-amber-300'
-        : 'bg-white text-slate-800 border-slate-200 hover:border-amber-400 hover:bg-amber-50/40';
+        ? 'bg-sky-100 text-sky-900 border-sky-300'
+        : 'bg-white text-slate-800 border-slate-200 hover:border-sky-400 hover:bg-sky-50/40';
       var disAttr = sp.checked ? 'disabled ' : '';
       return '<button type="button" onclick="window.fillSprintWord(\'' + domId + '\', ' + wIdx + ')" ' + disAttr + 'class="px-2.5 py-1 rounded-lg border text-xs font-bold cursor-pointer transition-colors ' + btnCls + '">' + window.escHtml(w) + '</button>';
     }).join('');
@@ -1560,7 +1560,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     return '<div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs space-y-4">' +
       '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">' +
         '<div>' +
-          '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">DYNAMIC REVISION SPRINT</span>' +
+          '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">DYNAMIC REVISION SPRINT</span>' +
           '<h4 class="text-sm sm:text-base font-black text-slate-900 mt-1">Context Sentence Gap-Fill Sprint</h4>' +
           '<p class="text-xs text-slate-500">Click any Word Bank term to fill the active sentence blank, or type your answer directly.</p>' +
         '</div>' +
@@ -1576,8 +1576,8 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
         : '') +
       '<div class="flex items-center gap-2">' +
         (!sp.checked
-          ? '<button type="button" onclick="window.checkGapSprint(\'' + domId + '\')" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Check Sprint Answers</button>'
-          : '<button type="button" onclick="window.startGapSprint(\'' + domId + '\')" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Start Another 6-Sentence Sprint</button>') +
+          ? '<button type="button" onclick="window.checkGapSprint(\'' + domId + '\')" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Check Sprint Answers</button>'
+          : '<button type="button" onclick="window.startGapSprint(\'' + domId + '\')" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Start Another 6-Sentence Sprint</button>') +
       '</div>' +
     '</div>';
   }
@@ -1592,7 +1592,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       var masteredCount = allTerms.filter(function (t) { return !!window.AERO_PROGRESS.masteredTerms[t.id]; }).length;
 
       var filterBtns = ['ALL', 'B1', 'B2', 'C1'].map(function (lvl) {
-        var cls = cefrFilter === lvl ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+        var cls = cefrFilter === lvl ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
         return '<button type="button" onclick="window.setDomainCefr(\'' + lvl + '\')" class="px-3 py-1 rounded-full border text-xs font-bold cursor-pointer ' + cls + '">' + lvl + '</button>';
       }).join('');
 
@@ -1614,7 +1614,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
                   '<div>' +
                     '<h4 class="text-sm font-black text-slate-900">' + window.escHtml(t.term) + '</h4>' +
                     '<div class="flex items-center gap-1.5 mt-1">' +
-                      '<span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">' + window.escHtml(t.cefrLevel) + '</span>' +
+                      '<span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">' + window.escHtml(t.cefrLevel) + '</span>' +
                       '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">' + window.escHtml(t.partOfSpeech) + '</span>' +
                     '</div>' +
                   '</div>' +
@@ -1640,8 +1640,8 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     if (tab === 'quiz') {
       var quizzes = (d.quizzes || []).filter(function (q) { return q.domain === domId; });
       var qMode = quizModeByDomain[domId] || 'curated';
-      var curatedBtnCls = qMode === 'curated' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
-      var genBtnCls = qMode === 'generator' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+      var curatedBtnCls = qMode === 'curated' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+      var genBtnCls = qMode === 'generator' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
 
       if (qMode === 'generator' && !dynQuizByDomain[domId]) {
         dynQuizByDomain[domId] = buildDynQuizForDomain(domId);
@@ -1674,13 +1674,13 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
             var answered = typeof picked === 'number';
             return '<div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs space-y-3">' +
               '<div class="flex items-center justify-between gap-2">' +
-                '<span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">REVISION Q' + (qIdx + 1) + ' &bull; ' + window.escHtml(q.qType) + ' &bull; ' + window.escHtml(q.cefrLevel) + '</span>' +
+                '<span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">REVISION Q' + (qIdx + 1) + ' &bull; ' + window.escHtml(q.qType) + ' &bull; ' + window.escHtml(q.cefrLevel) + '</span>' +
                 '<span class="font-mono text-[11px] text-slate-500">' + (answered ? 'Answer: ' + window.escHtml(q.targetTerm) : 'Pick 1 option') + '</span>' +
               '</div>' +
               '<p class="text-sm font-bold text-slate-900 leading-relaxed">' + window.escHtml(q.prompt) + '</p>' +
               '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
                 q.options.map(function (opt, oIdx) {
-                  var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-400';
+                  var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
                   if (answered) {
                     if (oIdx === q.correctIndex) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
                     else if (oIdx === picked) cls = 'bg-rose-50 border-rose-400 text-rose-900';
@@ -1707,13 +1707,13 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
           var answered = typeof picked === 'number';
           return '<div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs space-y-3">' +
             '<div class="flex items-center justify-between gap-2">' +
-              '<span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">SCENARIO ' + (qIdx + 1) + ' &bull; ' + window.escHtml(q.cefrLevel) + '</span>' +
+              '<span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">SCENARIO ' + (qIdx + 1) + ' &bull; ' + window.escHtml(q.cefrLevel) + '</span>' +
               '<span class="font-mono text-[11px] text-slate-500">Target: ' + window.escHtml(q.targetTerm) + '</span>' +
             '</div>' +
             '<p class="text-sm font-bold text-slate-900 leading-relaxed">' + window.escHtml(q.prompt) + '</p>' +
             '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
               q.options.map(function (opt, oIdx) {
-                var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-400';
+                var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
                 if (answered) {
                   if (oIdx === q.correctIndex) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
                   else if (oIdx === picked) cls = 'bg-rose-50 border-rose-400 text-rose-900';
@@ -1733,8 +1733,8 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     if (tab === 'collocations') {
       var cols = (d.collocations || []).filter(function (c) { return c.domain === domId; });
       var cMode = colModeByDomain[domId] || 'game';
-      var gameBtnCls = cMode === 'game' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
-      var cardsBtnCls = cMode === 'cards' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+      var gameBtnCls = cMode === 'game' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+      var cardsBtnCls = cMode === 'cards' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
 
       if (cMode === 'game' && !colGameByDomain[domId]) {
         colGameByDomain[domId] = buildCollocationRound(domId);
@@ -1761,9 +1761,9 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
         var leftHtml = state.pairs.map(function (p, idx) {
           var isMatched = !!state.matchedIds[idx];
           var isSelected = state.selectedLeft === idx;
-          var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-400';
+          var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
           if (isMatched) cls = 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold';
-          else if (isSelected) cls = 'bg-amber-50 border-amber-500 text-amber-900 ring-1 ring-amber-400 font-bold';
+          else if (isSelected) cls = 'bg-sky-50 border-sky-500 text-sky-900 ring-1 ring-sky-400 font-bold';
           var disAttr = isMatched ? 'disabled ' : '';
           return '<button type="button" onclick="window.pickColLeft(\'' + domId + '\', ' + idx + ')" ' + disAttr + 'class="w-full p-3 rounded-xl border text-left text-xs font-semibold cursor-pointer transition-colors ' + cls + '">' +
             window.escHtml(p.lead) + (isMatched ? ' &rarr; ' + window.escHtml(p.match) : '') +
@@ -1775,7 +1775,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
           var isMatched = !!state.matchedIds[pairIdx];
           var cls = isMatched
             ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
-            : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-400';
+            : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
           var disAttr = isMatched ? 'disabled ' : '';
           return '<button type="button" onclick="window.pickColRight(\'' + domId + '\', ' + pairIdx + ')" ' + disAttr + 'class="w-full p-3 rounded-xl border text-left text-xs font-semibold cursor-pointer transition-colors ' + cls + '">' +
             window.escHtml(p.match) +
@@ -1787,7 +1787,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
           var p = state.pairs[idx];
           if (!p) return '';
           return '<div class="p-3 rounded-xl bg-emerald-50/40 border border-emerald-200 text-xs space-y-0.5">' +
-            '<div class="font-black text-slate-900">' + window.escHtml(p.lead) + ' <span class="text-amber-700">' + window.escHtml(p.match) + '</span></div>' +
+            '<div class="font-black text-slate-900">' + window.escHtml(p.lead) + ' <span class="text-sky-700">' + window.escHtml(p.match) + '</span></div>' +
             '<div class="text-slate-600">' + window.escHtml(p.meaning) + '</div>' +
           '</div>';
         }).join('');
@@ -1832,7 +1832,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
           var done = !!window.AERO_PROGRESS.collocationDone[c.id];
           return '<div class="border rounded-2xl p-4 shadow-2xs space-y-2 ' + (done ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200/90 bg-white') + '">' +
             '<div class="flex items-center justify-between gap-2">' +
-              '<span class="text-sm font-black text-slate-900">' + window.escHtml(c.lead) + ' <span class="text-amber-700">' + window.escHtml(c.match) + '</span></span>' +
+              '<span class="text-sm font-black text-slate-900">' + window.escHtml(c.lead) + ' <span class="text-sky-700">' + window.escHtml(c.match) + '</span></span>' +
               '<button type="button" onclick="window.toggleCollocationPair(\'' + c.id + '\')" class="px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer ' + (done ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 border border-slate-200') + '">' + (done ? 'Practiced ✓' : 'Mark Practiced') + '</button>' +
             '</div>' +
             '<p class="text-xs text-slate-700">' + window.escHtml(c.meaning) + '</p>' +
@@ -1850,12 +1850,12 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       if (activeSelection !== 'sprint' && activeSelection >= reports.length) activeSelection = 0;
 
       var sprintBtnCls = activeSelection === 'sprint'
-        ? 'bg-amber-600 text-white border-amber-600'
+        ? 'bg-sky-600 text-white border-sky-600'
         : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
 
       var switcher = '<div class="flex flex-wrap gap-2">' +
         reports.map(function (r, idx) {
-          var cls = activeSelection === idx ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+          var cls = activeSelection === idx ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
           return '<button type="button" onclick="window.selectDomainGapIdx(\'' + domId + '\', ' + idx + ')" class="px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ' + cls + '">Report ' + (idx + 1) + ': ' + window.escHtml(r.title) + '</button>';
         }).join('') +
         '<button type="button" onclick="window.selectDomainGapIdx(\'' + domId + '\', \'sprint\')" class="px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ' + sprintBtnCls + '">Context Gap-Fill Sprint (6 Sentences)</button>' +
@@ -1874,8 +1874,8 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     if (tab === 'odd') {
       var odds = (d.oddOneOut || []).filter(function (o) { return o.domain === domId; });
       var oMode = oddModeByDomain[domId] || 'curated';
-      var oCurBtnCls = oMode === 'curated' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
-      var oGenBtnCls = oMode === 'generator' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+      var oCurBtnCls = oMode === 'curated' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+      var oGenBtnCls = oMode === 'generator' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
 
       if (oMode === 'generator' && !dynOddByDomain[domId]) {
         dynOddByDomain[domId] = buildDynOddForDomain(domId);
@@ -1908,11 +1908,11 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
             var picked = oddPicks[idx];
             var answered = typeof picked === 'number';
             return '<div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs space-y-3">' +
-              '<span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">GENERATED ROUND ' + (idx + 1) + '</span>' +
+              '<span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">GENERATED ROUND ' + (idx + 1) + '</span>' +
               '<p class="text-sm font-bold text-slate-900">Which term does NOT belong to "' + window.escHtml(domTitle) + '"?</p>' +
               '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
                 o.candidates.map(function (cand, cIdx) {
-                  var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-400';
+                  var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
                   if (answered) {
                     if (cIdx === o.oddIndex) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
                     else if (cIdx === picked) cls = 'bg-rose-50 border-rose-400 text-rose-900';
@@ -1939,7 +1939,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
             '<p class="text-sm font-bold text-slate-900">' + window.escHtml(o.prompt) + '</p>' +
             '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
               o.candidates.map(function (cand, cIdx) {
-                var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-400';
+                var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
                 if (answered) {
                   if (cIdx === o.oddIndex) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
                   else if (cIdx === picked) cls = 'bg-rose-50 border-rose-400 text-rose-900';
@@ -2305,7 +2305,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     var targetHs = diag.hotspots.find(function (h) { return h.id === spotterTargetId; });
 
     var switcher = '<div class="flex flex-wrap gap-2">' + diagrams.map(function (dg, idx) {
-      var cls = idx === activeDiagramIdx ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+      var cls = idx === activeDiagramIdx ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
       return '<button type="button" onclick="window.selectDiagramIdx(' + idx + ')" class="px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ' + cls + '">' + (idx + 1) + '. ' + window.escHtml(dg.title) + '</button>';
     }).join('') + '</div>';
 
@@ -2314,25 +2314,25 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       var targetBlock = allLocated
         ? '<div class="text-sm font-black text-emerald-800">All ' + totalHotspots + ' hotspots located on this blueprint!</div>'
         : '<div>' +
-            '<div class="font-mono text-[10.5px] font-bold text-amber-800 uppercase">Spotter Test Mode</div>' +
-            '<div class="text-sm font-black text-slate-900">Click the pin for: <span class="text-amber-700">' + window.escHtml(targetHs ? targetHs.label : '') + '</span></div>' +
+            '<div class="font-mono text-[10.5px] font-bold text-sky-800 uppercase">Spotter Test Mode</div>' +
+            '<div class="text-sm font-black text-slate-900">Click the pin for: <span class="text-sky-700">' + window.escHtml(targetHs ? targetHs.label : '') + '</span></div>' +
             (targetHs ? '<p class="text-xs text-slate-600 mt-0.5">Clue: ' + window.escHtml(targetHs.summary) + '</p>' : '') +
             (showSpotterHint && targetHs
-              ? '<p class="text-xs text-amber-900 bg-amber-100/70 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-1.5"><strong>Extra Hint:</strong> ' + window.escHtml(targetHs.operationalNote) + ' (Key collocation: <span class="font-mono font-bold">' + window.escHtml(targetHs.collocation) + '</span>)</p>'
+              ? '<p class="text-xs text-sky-900 bg-sky-100/70 border border-sky-200 rounded-lg px-2.5 py-1.5 mt-1.5"><strong>Extra Hint:</strong> ' + window.escHtml(targetHs.operationalNote) + ' (Key collocation: <span class="font-mono font-bold">' + window.escHtml(targetHs.collocation) + '</span>)</p>'
               : '') +
           '</div>';
 
-      var bannerBoxCls = allLocated ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200';
+      var bannerBoxCls = allLocated ? 'bg-emerald-50 border-emerald-200' : 'bg-sky-50 border-sky-200';
       var hintBtnLabel = showSpotterHint ? 'Hide Hint' : 'Show Hint';
       banner = '<div class="p-4 rounded-xl border flex flex-wrap items-center justify-between gap-3 ' + bannerBoxCls + '">' +
         targetBlock +
         '<div class="flex flex-wrap items-center gap-2">' +
           '<span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-800">' + locatedCount + ' / ' + totalHotspots + ' Located</span>' +
           (!allLocated
-            ? '<button type="button" onclick="window.toggleSpotterHint()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-xs font-bold text-amber-900 cursor-pointer">' + hintBtnLabel + '</button>'
+            ? '<button type="button" onclick="window.toggleSpotterHint()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 border border-sky-300 text-xs font-bold text-sky-900 cursor-pointer">' + hintBtnLabel + '</button>'
             : '') +
           '<button type="button" onclick="window.resetDiagramSpotter()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700 cursor-pointer">Reset Diagram</button>' +
-          (spotterFeedback ? '<span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-white border border-amber-300 text-slate-900">' + window.escHtml(spotterFeedback) + '</span>' : '') +
+          (spotterFeedback ? '<span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-white border border-sky-300 text-slate-900">' + window.escHtml(spotterFeedback) + '</span>' : '') +
         '</div>' +
       '</div>';
     } else {
@@ -2343,8 +2343,8 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       var isAct = !isSpotter && activeHotspotId === h.id;
       var isHit = isSpotter && !!window.AERO_PROGRESS.diagramSpotter[h.id];
       var pinCls = isAct
-        ? 'bg-amber-500 text-white border-white scale-110 ring-4 ring-amber-400/40 z-20'
-        : (isHit ? 'bg-emerald-500 text-white border-white z-10' : 'bg-sky-500 text-white border-white hover:bg-amber-500 z-10');
+        ? 'bg-sky-500 text-white border-white scale-110 ring-4 ring-sky-400/40 z-20'
+        : (isHit ? 'bg-emerald-500 text-white border-white z-10' : 'bg-sky-500 text-white border-white hover:bg-sky-500 z-10');
       var pinTitle = isSpotter ? 'Hotspot #' + (hIdx + 1) : window.escHtml(h.label);
       return '<button type="button" onclick="window.clickHotspot(\'' + h.id + '\', \'' + tab + '\')" style="left:' + h.x + '%;top:' + h.y + '%;" title="' + pinTitle + '" class="hotspot-pin absolute w-6 h-6 sm:w-7 sm:h-7 rounded-full border-2 font-mono text-[10px] sm:text-[11px] font-black shadow-md flex items-center justify-center cursor-pointer transition-all ' + pinCls + '">' + (hIdx + 1) + '</button>';
     }).join('');
@@ -2356,8 +2356,8 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
             diag.hotspots.map(function (h, hIdx) {
               var isSel = activeHotspotId === h.id;
               var legCls = isSel
-                ? 'bg-amber-600 text-white border-amber-600'
-                : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400 hover:bg-amber-50/40';
+                ? 'bg-sky-600 text-white border-sky-600'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-sky-400 hover:bg-sky-50/40';
               return '<button type="button" onclick="window.clickHotspot(\'' + h.id + '\', \'explore\')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer transition-colors ' + legCls + '">' +
                 '<span class="font-mono mr-1">#' + (hIdx + 1) + '</span>' + window.escHtml(h.label) +
               '</button>';
@@ -2378,7 +2378,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
           '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">' + window.escHtml(selectedHs.summary) + '</p>' +
           '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">' +
             '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700"><strong>Operational Note:</strong> ' + window.escHtml(selectedHs.operationalNote) + '</div>' +
-            '<div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-amber-950"><strong>Key Collocation:</strong> <span class="font-mono font-bold">' + window.escHtml(selectedHs.collocation) + '</span></div>' +
+            '<div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200 text-xs text-sky-950"><strong>Key Collocation:</strong> <span class="font-mono font-bold">' + window.escHtml(selectedHs.collocation) + '</span></div>' +
           '</div>' +
         '</div>'
       : '';
@@ -2459,7 +2459,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       var correct = 0;
 
       var switcher = '<div class="flex flex-wrap gap-2">' + boards.map(function (b, idx) {
-        var cls = idx === activeTriageIdx ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+        var cls = idx === activeTriageIdx ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
         return '<button type="button" onclick="window.selectTriageIdx(' + idx + ')" class="px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ' + cls + '">' + (idx + 1) + '. ' + window.escHtml(b.title) + '</button>';
       }).join('') + '</div>';
 
@@ -2498,7 +2498,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
           (checked ? '<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">Triage Score: ' + correct + ' / ' + board.items.length + ' (' + Math.round((correct / Math.max(1, board.items.length)) * 100) + '%)</div>' : '') +
           '<div class="flex items-center gap-2">' +
             (!checked
-              ? '<button type="button" onclick="window.checkTriageBoard(\'' + board.id + '\')" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Check Sorting Board</button>'
+              ? '<button type="button" onclick="window.checkTriageBoard(\'' + board.id + '\')" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Check Sorting Board</button>'
               : '<button type="button" onclick="window.resetTriageBoard(\'' + board.id + '\')" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer">Reset Board</button>') +
           '</div>' +
         '</div>';
@@ -2512,7 +2512,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
           var done = !!window.AERO_PROGRESS.collocationDone[c.id];
           return '<div class="border rounded-2xl p-4 shadow-2xs space-y-1.5 ' + (done ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200/90 bg-white') + '">' +
             '<div class="flex items-center justify-between gap-2">' +
-              '<span class="text-xs font-black text-slate-900">' + window.escHtml(c.lead) + ' <span class="text-amber-700">' + window.escHtml(c.match) + '</span></span>' +
+              '<span class="text-xs font-black text-slate-900">' + window.escHtml(c.lead) + ' <span class="text-sky-700">' + window.escHtml(c.match) + '</span></span>' +
               '<button type="button" onclick="window.toggleCollocationPair(\'' + c.id + '\')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ' + (done ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 border border-slate-200') + '">' + (done ? 'Practiced ✓' : 'Practice') + '</button>' +
             '</div>' +
             '<p class="text-[11px] text-slate-600">' + window.escHtml(c.meaning) + '</p>' +
@@ -2527,7 +2527,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       var r = reports[activeLabGapIdx] || reports[0];
       var pills = '<div class="flex flex-wrap gap-1.5">' + reports.map(function (rep, idx) {
         var done = typeof window.AERO_PROGRESS.gapScores[rep.id] === 'number';
-        var cls = idx === activeLabGapIdx ? 'bg-amber-600 text-white border-amber-600' : (done ? 'bg-emerald-50 text-emerald-900 border-emerald-300' : 'bg-white text-slate-700 border-slate-200');
+        var cls = idx === activeLabGapIdx ? 'bg-sky-600 text-white border-sky-600' : (done ? 'bg-emerald-50 text-emerald-900 border-emerald-300' : 'bg-white text-slate-700 border-slate-200');
         return '<button type="button" onclick="window.selectLabGapIdx(' + idx + ')" class="px-2.5 py-1 rounded-lg border text-xs font-bold cursor-pointer ' + cls + '">' + (idx + 1) + '. ' + window.escHtml(rep.title) + '</button>';
       }).join('') + '</div>';
       bodyEl.innerHTML = pills + window.renderGapReportCard(r, 'lab');
@@ -2546,7 +2546,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
             '<p class="text-xs sm:text-sm font-bold text-slate-900">' + window.escHtml(o.prompt) + '</p>' +
             '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
               o.candidates.map(function (cand, cIdx) {
-                var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-400';
+                var cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
                 if (answered) {
                   if (cIdx === o.oddIndex) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
                   else if (cIdx === picked) cls = 'bg-rose-50 border-rose-400 text-rose-900';
@@ -2733,14 +2733,14 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
         bodyEl.innerHTML =
           '<div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-2xs space-y-5">' +
             '<div>' +
-              '<span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300/60">CLOSED-BOOK EXAM ENGINE</span>' +
+              '<span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300/60">CLOSED-BOOK EXAM ENGINE</span>' +
               '<h3 class="text-base sm:text-lg font-black text-slate-900 mt-2">Select an Assessment Format</h3>' +
               '<p class="text-xs text-slate-600">Questions are drawn from all 9 domains and scored immediately against the 75% mastery standard.</p>' +
             '</div>' +
             '<div class="grid grid-cols-1 md:grid-cols-3 gap-4">' +
               '<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 flex flex-col justify-between">' +
                 '<div><h4 class="text-sm font-black text-slate-900">Module Check (15 Q)</h4><p class="text-xs text-slate-600 mt-1">Fast 10-minute diagnostic quiz across core operational terms.</p></div>' +
-                '<button type="button" onclick="window.startTimedExam(15, 10)" class="w-full py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Start 15Q Check</button>' +
+                '<button type="button" onclick="window.startTimedExam(15, 10)" class="w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Start 15Q Check</button>' +
               '</div>' +
               '<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 flex flex-col justify-between">' +
                 '<div><h4 class="text-sm font-black text-slate-900">Mid-Term Test (25 Q)</h4><p class="text-xs text-slate-600 mt-1">18-minute mixed scenario and technical lexicon evaluation.</p></div>' +
@@ -2758,16 +2758,16 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       var mins = Math.floor(Math.max(0, examState.secondsLeft) / 60);
       var secs = Math.max(0, examState.secondsLeft) % 60;
       var timeStr = mins + ':' + (secs < 10 ? '0' : '') + secs;
-      var examBannerCls = examState.scorePct >= 75 ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-950';
+      var examBannerCls = examState.scorePct >= 75 ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-sky-50 border-sky-300 text-sky-950';
       var examBannerMsg = examState.scorePct >= 75 ? 'PASSED (75% Mastery Achieved)' : 'Keep Practicing (Target: 75%)';
 
       bodyEl.innerHTML =
         '<div class="bg-white border border-slate-200/90 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 shadow-xs">' +
           '<div class="font-mono text-xs font-bold text-slate-900">' + window.escHtml(examState.title) + ' &bull; ' + Object.keys(examState.answers).length + ' / ' + examState.questions.length + ' answered</div>' +
           '<div class="flex items-center gap-2">' +
-            (!examState.submitted ? '<span class="font-mono text-xs font-black px-3 py-1 rounded bg-slate-900 text-amber-300" id="exam-timer-readout">' + timeStr + '</span>' : '') +
+            (!examState.submitted ? '<span class="font-mono text-xs font-black px-3 py-1 rounded bg-slate-900 text-sky-300" id="exam-timer-readout">' + timeStr + '</span>' : '') +
             (!examState.submitted
-              ? '<button type="button" onclick="window.submitTimedExam()" class="px-4 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Submit Exam</button>'
+              ? '<button type="button" onclick="window.submitTimedExam()" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Submit Exam</button>'
               : '<button type="button" onclick="window.clearExamState()" class="px-4 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer">New Exam</button>') +
           '</div>' +
         '</div>' +
@@ -2784,7 +2784,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
                 q.options.map(function (opt, oIdx) {
                   var cls = 'bg-slate-50 border-slate-200 text-slate-800';
                   if (!examState.submitted) {
-                    if (picked === oIdx) cls = 'bg-amber-50 border-amber-500 text-amber-950 font-bold';
+                    if (picked === oIdx) cls = 'bg-sky-50 border-sky-500 text-sky-950 font-bold';
                   } else {
                     if (oIdx === q.correctIndex) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
                     else if (picked === oIdx) cls = 'bg-rose-50 border-rose-400 text-rose-900';
@@ -2809,7 +2809,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       '</div>' +
       '<div class="bg-white border border-slate-200/90 rounded-2xl p-5 space-y-4">' +
         '<div class="flex flex-wrap items-center gap-2">' +
-          '<button type="button" onclick="window.copyAeroSummary()" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">Copy Summary for Teacher</button>' +
+          '<button type="button" onclick="window.copyAeroSummary()" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Copy Summary for Teacher</button>' +
           '<button type="button" onclick="window.downloadAeroCsv()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer">Download CSV Report</button>' +
           '<button type="button" onclick="window.resetAeroAll()" class="px-4 py-2 rounded-lg bg-white hover:bg-rose-50 border border-slate-300 text-rose-700 text-xs font-bold cursor-pointer sm:ml-auto">Reset Progress</button>' +
           '<span id="aero-copy-toast" class="hidden font-mono text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">Copied!</span>' +
