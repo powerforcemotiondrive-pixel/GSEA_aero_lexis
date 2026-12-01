@@ -10,6 +10,10 @@ body {
 
 .textured-header {
   background-color: #0369a1;
+}
+
+.textured-surface,
+.textured-header {
   background-image:
     radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 75%),
     linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
@@ -20,12 +24,36 @@ body {
 }
 
 button,
-#deck-header button {
-  background-image: none;
+a[role="button"],
+#deck-header button,
+#prev-btn,
+#next-btn,
+#deck-icon-box,
+#counter-badge {
+  background-image: none !important;
 }
 
 .hidden {
   display: none !important;
+}
+
+@media (max-width: 767px) {
+  #deck-fullscreen-btn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .mobile-hide {
+    display: none !important;
+  }
+}
+
+.moodle-deck-canvas > footer {
+  min-height: 38px;
+  line-height: 1.4;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -84,7 +112,7 @@ button,
     max-height: none;
   }
   .sidebar-menu {
-    width: 16.5rem;
+    width: 16rem;
     height: 100%;
     max-height: none;
     border-bottom: none;

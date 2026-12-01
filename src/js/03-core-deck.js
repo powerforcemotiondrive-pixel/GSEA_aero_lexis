@@ -158,9 +158,9 @@
         '</div>' +
         '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">' +
           '<div class="flex flex-wrap items-center gap-2">' +
-            '<button type="button" onclick="window.selectDeckCard(1)" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer transition-colors">Start with Domain 01: Aircraft &rarr;</button>' +
-            '<button type="button" onclick="window.openCardDrawer(10, \'explore\')" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-sky-50 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer transition-colors">Open Visual Blueprints</button>' +
-            '<button type="button" onclick="window.openCardDrawer(12, \'exam\')" class="px-3.5 py-2 rounded-lg bg-sky-900 hover:bg-sky-950 text-white text-xs font-bold cursor-pointer transition-colors">Take Timed Exam</button>' +
+            '<button type="button" onclick="window.selectDeckCard(1)" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-bold tracking-wide bg-sky-600 hover:bg-sky-700 text-white border border-black/10 shadow-xs transition-all duration-150 cursor-pointer hover:shadow-md hover:-translate-y-[1px] active:translate-y-0">Start with Domain 01: Aircraft &rarr;</button>' +
+            '<button type="button" onclick="window.openCardDrawer(10, \'explore\')" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-bold tracking-wide bg-white hover:bg-sky-50 border border-slate-300 text-slate-800 shadow-xs transition-all duration-150 cursor-pointer hover:shadow-md hover:-translate-y-[1px] active:translate-y-0">Open Visual Blueprints</button>' +
+            '<button type="button" onclick="window.openCardDrawer(12, \'exam\')" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-bold tracking-wide bg-sky-900 hover:bg-sky-950 text-white border border-black/10 shadow-xs transition-all duration-150 cursor-pointer hover:shadow-md hover:-translate-y-[1px] active:translate-y-0">Take Timed Exam</button>' +
           '</div>' +
           '<span class="font-mono text-[11px] text-slate-500">Target: 75% Composite Mastery</span>' +
         '</div>' +
@@ -232,9 +232,9 @@
       '<div class="flex flex-wrap items-center gap-2">' +
         actions.map(function (act) {
           var cls = act.primary
-            ? 'bg-sky-600 hover:bg-sky-700 text-white border-sky-600'
+            ? 'bg-sky-600 hover:bg-sky-700 text-white border-black/10'
             : 'bg-white hover:bg-sky-50 text-slate-800 border-slate-300';
-          return '<button type="button" onclick="window.openCardDrawer(' + card.idx + ', \'' + act.tab + '\')" class="px-3.5 py-2 rounded-lg border text-xs font-bold cursor-pointer transition-colors ' + cls + '">' + window.escHtml(act.label) + '</button>';
+          return '<button type="button" onclick="window.openCardDrawer(' + card.idx + ', \'' + act.tab + '\')" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg border text-xs font-bold tracking-wide shadow-xs transition-all duration-150 cursor-pointer hover:shadow-md hover:-translate-y-[1px] active:translate-y-0 ' + cls + '">' + window.escHtml(act.label) + '</button>';
         }).join('') +
       '</div>' +
       '<span class="font-mono text-[11px] font-bold text-slate-500">' + window.escHtml(card.meta) + '</span>' +
@@ -284,6 +284,11 @@
 
     var badgeEl = document.getElementById('counter-badge');
     if (badgeEl) badgeEl.textContent = (selectedDeckIdx + 1) + ' of ' + cards.length;
+
+    var footerStatusEl = document.getElementById('footer-status');
+    if (footerStatusEl && activeCard) {
+      footerStatusEl.textContent = 'Active: ' + activeCard.cardNum + ' — ' + activeCard.title;
+    }
 
     var prevBtn = document.getElementById('prev-btn');
     if (prevBtn) prevBtn.disabled = selectedDeckIdx === 0;
@@ -414,7 +419,8 @@
     var panel = document.getElementById('drawer-panel');
     if (!panel) return;
     var isFull = panel.classList.toggle('max-w-full');
-    panel.classList.toggle('max-w-[1140px]', !isFull);
+    panel.classList.toggle('max-w-4xl', !isFull);
+    panel.classList.toggle('2xl:max-w-6xl', !isFull);
     var btn = document.getElementById('drawer-fullscreen-btn');
     if (btn) btn.textContent = isFull ? 'Exit Fullscreen' : 'Fullscreen';
   };
@@ -463,9 +469,9 @@
     if (tabsEl) {
       tabsEl.innerHTML = tabs.map(function (t) {
         var activeCls = activeTab === t.id
-          ? 'bg-sky-700 text-white border-sky-700'
-          : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-sky-50';
-        return '<button type="button" onclick="window.switchDrawerTab(\'' + t.id + '\')" class="px-3 py-1.5 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ' + activeCls + '">' + window.escHtml(t.label) + '</button>';
+          ? 'bg-sky-500 text-white shadow-xs'
+          : 'text-slate-200 hover:text-white hover:bg-white/10';
+        return '<button type="button" onclick="window.switchDrawerTab(\'' + t.id + '\')" class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-all ' + activeCls + '">' + window.escHtml(t.label) + '</button>';
       }).join('');
     }
 

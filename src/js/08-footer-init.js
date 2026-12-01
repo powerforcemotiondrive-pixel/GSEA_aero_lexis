@@ -32,6 +32,30 @@
     }
   });
 
+  window.toggleDeckFullScreen = function () {
+    var docEl = document.documentElement;
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (docEl.requestFullscreen) docEl.requestFullscreen();
+      else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) docEl.webkitExitFullscreen();
+    }
+  };
+
+  function updateDeckFsIcons() {
+    var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    var expandIcon = document.getElementById('deck-fs-icon-expand');
+    var compressIcon = document.getElementById('deck-fs-icon-compress');
+    var btn = document.getElementById('deck-fullscreen-btn');
+    if (expandIcon) expandIcon.classList.toggle('hidden', isFs);
+    if (compressIcon) compressIcon.classList.toggle('hidden', !isFs);
+    if (btn) btn.title = isFs ? 'Exit Fullscreen' : 'Toggle Fullscreen';
+  }
+
+  document.addEventListener('fullscreenchange', updateDeckFsIcons);
+  document.addEventListener('webkitfullscreenchange', updateDeckFsIcons);
+
   document.addEventListener('DOMContentLoaded', function () {
     if (window.AERO_SCORM) window.AERO_SCORM.init();
     if (window.renderHubHome) window.renderHubHome();

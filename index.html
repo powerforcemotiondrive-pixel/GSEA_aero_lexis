@@ -32,51 +32,61 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     <div id="deck-canvas" class="moodle-deck-canvas bg-white rounded-2xl shadow-xl border border-slate-300 flex flex-col overflow-hidden">
 
       <!-- Precision CAD Micro-Grid Header (Sky / Aviation Blue Theme) -->
-      <header id="deck-header" class="textured-header text-white px-4 py-3.5 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 border-b border-sky-950 shrink-0">
-        <div class="flex items-center space-x-3 sm:space-x-4 min-w-0">
-          <div class="bg-sky-500 p-2.5 rounded-lg text-white shadow-md flex items-center justify-center shrink-0">
-            <svg width="20" height="20" class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <header id="deck-header" class="textured-surface textured-header text-white px-4 py-4 sm:px-6 sm:py-5 flex flex-wrap items-center justify-between gap-3 border-b border-sky-950 shrink-0 relative overflow-hidden">
+        <div id="deck-header-info" class="flex items-center space-x-3 sm:space-x-4 min-w-0">
+          <div id="deck-icon-box" class="bg-sky-500 p-2.5 rounded-lg text-white shadow-md flex items-center justify-center shrink-0">
+            <svg width="20" height="20" style="width: 20px; height: 20px;" class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
             </svg>
           </div>
-          <div class="flex flex-col justify-center min-w-0">
-            <h1 class="text-[13.5px] sm:text-[15px] font-bold text-white tracking-wide uppercase leading-tight truncate">ENAC GSEA AERO LEXIS (AVIA-204)</h1>
-            <p id="deck-subtitle" class="text-[11.5px] sm:text-[12px] font-medium text-sky-100/90 truncate mt-0.5">Student Self-Study Guide &amp; Navigation Overview</p>
+          <div class="flex flex-col justify-center min-h-[40px] max-h-[40px] overflow-hidden">
+            <h1 id="deck-main-title" class="text-[13.5px] sm:text-[15px] font-semibold text-white tracking-wide uppercase leading-[19px] truncate">ENAC GSEA AERO LEXIS (AVIA-204)</h1>
+            <p id="deck-subtitle" class="text-[11.5px] sm:text-[12px] font-medium leading-[16px] truncate text-sky-100/90 mt-0.5">Student Self-Study Guide &amp; Navigation Overview</p>
           </div>
         </div>
 
         <div class="flex items-center space-x-2 flex-wrap">
-          <span id="header-mastery-pill" class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-sky-950/90 border border-white/15 text-sky-200">Mastery: 0%</span>
-          <button type="button" onclick="window.openCardDrawer(12, 'progress')" class="flex items-center space-x-1.5 bg-sky-950 hover:bg-sky-900 text-sky-50 px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-xs border border-black/30 cursor-pointer transition-colors">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="header-mastery-pill" class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-sky-950/90 border border-white/15 text-sky-200 mr-1 shadow-xs">Mastery: 0%</span>
+          <button type="button" onclick="window.openCardDrawer(12, 'progress')" class="flex items-center space-x-1.5 bg-sky-950 hover:bg-sky-900 text-sky-50 px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-xs transition-all border border-black/30 shadow-xs hover:shadow-sm hover:-translate-y-[1px] active:translate-y-0 cursor-pointer mr-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>Progress &amp; Exam</span>
           </button>
-          <span id="counter-badge" class="text-xs font-medium text-white bg-sky-950 px-2.5 py-1 rounded-md border border-black/30 shadow-xs">1 of 13</span>
-          <button id="prev-btn" type="button" onclick="window.stepDeck(-1)" class="bg-sky-950 hover:bg-sky-900 text-sky-50 px-3 py-1.5 rounded-lg font-semibold text-xs border border-black/30 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors">Previous</button>
-          <button id="next-btn" type="button" onclick="window.stepDeck(1)" class="bg-sky-500 hover:bg-sky-400 text-white px-3.5 py-1.5 rounded-lg font-semibold text-xs disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors">Next</button>
+          <span id="counter-badge" class="text-xs font-medium text-white bg-sky-950 px-2.5 py-1 rounded-md border border-black/30 mr-1 shadow-md">1 of 13</span>
+          <button id="prev-btn" type="button" onclick="window.stepDeck(-1)" class="flex items-center space-x-1 bg-sky-950 hover:bg-sky-900 text-sky-50 px-3 py-1.5 rounded-lg font-semibold text-xs border border-black/30 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-all shadow-xs hover:shadow-sm hover:-translate-y-[1px] active:translate-y-0">
+            <span class="pointer-events-none">Previous</span>
+          </button>
+          <button id="next-btn" type="button" onclick="window.stepDeck(1)" class="flex items-center space-x-1 bg-sky-500 hover:bg-sky-400 text-white px-3.5 py-1.5 rounded-lg font-semibold text-xs shadow-xs hover:shadow-sm disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-all hover:-translate-y-[1px] active:translate-y-0">
+            <span class="pointer-events-none">Next</span>
+          </button>
         </div>
       </header>
 
       <!-- Flight Deck Navigation Ribbon -->
-      <nav id="flight-deck-ribbon" class="bg-sky-950 text-white px-3 sm:px-5 py-2 border-b border-black/35 flex items-center justify-between gap-2 shrink-0 overflow-x-auto no-scrollbar">
-        <div class="flex items-center gap-1.5 shrink-0">
-          <span class="text-[10px] font-black uppercase tracking-wider text-sky-200/80 hidden sm:inline mr-1">Section:</span>
-          <div class="inline-flex items-center bg-black/35 p-0.5 rounded-lg border border-white/15" role="tablist" aria-label="Hub Sections">
+      <nav id="flight-deck-ribbon" class="bg-sky-950 text-white px-2 sm:px-5 py-1.5 sm:py-2 border-b border-black/35 flex items-center justify-between gap-1 sm:gap-3 shrink-0 z-10 transition-colors duration-200 overflow-x-auto no-scrollbar">
+        <div class="flex-1 flex items-center justify-start gap-1.5 sm:gap-2 shrink-0 min-w-fit">
+          <span class="text-[10px] font-black uppercase tracking-wider text-sky-200/90 mobile-hide">Section:</span>
+          <div class="inline-flex items-center bg-black/40 p-0.5 rounded-lg border border-white/15 shadow-inner" role="tablist" aria-label="Hub Sections">
             <button id="sec-btn-start" type="button" onclick="window.jumpSection('start')" class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors">Start</button>
             <button id="sec-btn-domains" type="button" onclick="window.jumpSection('domains')" class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors">Domains (01–09)</button>
             <button id="sec-btn-labs" type="button" onclick="window.jumpSection('labs')" class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors">Labs &amp; Exam (10–12)</button>
           </div>
         </div>
 
-        <div class="hidden md:flex items-center justify-center shrink-0">
-          <a href="https://e-campus.enac.fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/35 border border-white/15 hover:border-white/35 text-[10.5px] font-mono font-black tracking-wider text-sky-50 uppercase no-underline transition-colors" title="Return to ENAC e-Campus">
-            <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-            <span>GSEA AERO LEXIS</span>
+        <div class="flex items-center justify-center shrink-0 px-2 mobile-hide">
+          <a id="promo-callsign-badge"
+             href="https://e-campus.enac.fr"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-black/45 backdrop-blur-xs border border-white/15 shadow-inner transition-all duration-300 select-none group cursor-pointer hover:border-white/40 hover:bg-black/60 hover:-translate-y-[1px] active:translate-y-0 no-underline"
+             title="Return to ENAC e-Campus (https://e-campus.enac.fr) ↗">
+            <span id="promo-badge-dot" class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse transition-all duration-300"></span>
+            <span id="promo-badge-text" class="text-[10px] sm:text-[11px] font-mono font-black tracking-wider text-sky-50 uppercase transition-colors duration-300 group-hover:text-white">GSEA AERO LEXIS</span>
+            <svg class="w-2.5 h-2.5 text-sky-300 group-hover:text-white opacity-0 group-hover:opacity-100 -ml-0.5 transition-all duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
           </a>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0 min-w-[190px] sm:w-64">
-          <input id="global-lex-search" type="search" value="" oninput="window.onLexiconSearch(this.value)" placeholder="Search 306 terms..." class="w-full px-3 py-1 rounded-lg border border-white/20 bg-black/30 text-xs text-white placeholder-sky-200/60 focus:bg-sky-950 focus:outline-none focus:ring-1 focus:ring-sky-400">
+        <div class="flex-1 flex items-center justify-end gap-1.5 sm:gap-2 shrink-0 min-w-fit">
+          <input id="global-lex-search" type="search" value="" oninput="window.onLexiconSearch(this.value)" placeholder="Search 306 terms..." class="w-40 sm:w-56 px-2.5 py-1 rounded-lg border border-white/15 bg-black/40 text-xs text-white placeholder-sky-200/60 focus:bg-sky-950 focus:outline-none focus:ring-1 focus:ring-sky-400 shadow-inner">
         </div>
       </nav>
 
@@ -94,38 +104,74 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
         </main>
       </div>
 
-      <!-- Compact Offline SCORM Status Footer -->
-      <footer class="bg-sky-950 text-sky-200/80 px-4 sm:px-6 py-2 border-t border-black/35 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
-          <span>ENAC GSEA Aero Lexis &bull; SCORM 1.2 Offline Ready (75% Mastery Benchmark)</span>
+      <!-- Bottom status footer -->
+      <footer class="textured-surface bg-sky-950 border-t border-black/35 px-3.5 py-2 text-[11px] text-sky-100/90 flex justify-between items-center shrink-0 rounded-b-2xl shadow-inner">
+        <div class="flex items-center justify-start gap-2 min-w-0 sm:flex-1 shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span id="footer-status" class="font-medium text-sky-50 truncate mobile-hide">Ready</span>
         </div>
-        <div class="font-mono text-[10px] text-sky-200/75">&larr; / &rarr; Step Cards &bull; ESC Close Drawer &bull; Phil PARRIS</div>
+
+        <div class="flex items-center justify-center shrink-0 px-2 mobile-hide">
+          <button id="deck-fullscreen-btn" type="button" onclick="window.toggleDeckFullScreen()" class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-black/40 hover:bg-black/60 active:bg-black/80 text-sky-100 hover:text-white border border-white/15 shadow-inner transition-all duration-150 cursor-pointer hover:-translate-y-[0.5px] active:translate-y-0 select-none mobile-hide" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+            <svg id="deck-fs-icon-expand" width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+            <svg id="deck-fs-icon-compress" width="14" height="14" class="w-3.5 h-3.5 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 4v4H4m0 0l5-5M16 4v4h4m0 0l-5-5M8 20v-4H4m0 0l5 5M16 20v-4h4m0 0l-5 5"/></svg>
+          </button>
+        </div>
+
+        <div class="flex-1 flex items-center justify-end gap-2 sm:gap-3 min-w-0">
+          <span id="footer-curriculum-label" class="font-medium text-sky-100/90 sm:truncate">
+            <span class="mobile-hide">GSEA Aero Lexis (AVIA-204) &bull; </span>
+            <span>Phil PARRIS <span class="text-sky-200/70 font-mono text-[10px]">(LH/LAN)</span></span>
+            <span class="text-sky-400/50">&bull;</span>
+            <span class="font-mono text-emerald-300 font-bold bg-black/40 px-1.5 py-0.5 rounded border border-white/10 text-[10px]">v1.0.0</span>
+          </span>
+          <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 select-none focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
+            <img src="images/enac_logo_white.png" alt="ENAC" class="h-4.5 sm:h-5 w-auto object-contain shrink-0 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" height="20">
+          </a>
+        </div>
       </footer>
     </div>
   </div>
 
   <!-- Persistent Slide-Over Drawer (Zero Flashing) -->
-  <div id="drawer-overlay" onclick="window.closeDrawer()" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-40 cursor-pointer" aria-hidden="true"></div>
-  <aside id="drawer-panel" class="hidden fixed inset-y-0 right-0 w-full max-w-[1140px] bg-slate-50 z-50 shadow-2xl flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-    <div class="textured-header text-white px-4 sm:px-6 py-3.5 border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span id="drawer-tag" class="font-mono text-[10.5px] font-bold tracking-wider uppercase px-2.5 py-1 rounded bg-sky-400/20 text-sky-200 border border-sky-300/40 shrink-0">CARD 01</span>
-        <h2 id="drawer-title" class="text-sm sm:text-base font-bold text-white truncate">Module</h2>
+  <div id="drawer-overlay" onclick="window.closeDrawer()" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 cursor-pointer" aria-hidden="true"></div>
+  <aside id="drawer-panel" class="hidden fixed inset-y-0 right-0 w-screen max-w-4xl 2xl:max-w-6xl bg-white z-50 shadow-2xl flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <header class="textured-surface textured-header text-white px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col gap-3 border-b border-sky-950 shrink-0">
+      <div class="flex items-center justify-between gap-2.5 sm:gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="drawer-tag" class="font-mono text-[10.5px] sm:text-xs font-bold tracking-wider uppercase px-2.5 py-0.5 sm:py-1 rounded-md bg-sky-400/20 text-sky-200 border border-sky-300/40 w-fit shrink-0">CARD 01</span>
+          <h2 id="drawer-title" class="text-sm sm:text-base font-bold text-white truncate">Module</h2>
+        </div>
+        <div class="flex items-center space-x-2 shrink-0">
+          <button type="button" id="drawer-fullscreen-btn" onclick="window.toggleDrawerFullscreen()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 text-xs font-bold text-slate-100 cursor-pointer transition-all">
+            <span>Fullscreen</span>
+          </button>
+          <button type="button" onclick="window.closeDrawer()" aria-label="Close modal" class="text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 border border-white/10 p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="drawer-fullscreen-btn" onclick="window.toggleDrawerFullscreen()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-slate-100 cursor-pointer transition-colors">
-          <span>Fullscreen</span>
-        </button>
-        <button type="button" onclick="window.closeDrawer()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-white cursor-pointer transition-colors">
-          <span>Close</span>
-          <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/30 border border-white/20 text-slate-200">ESC</kbd>
-        </button>
-      </div>
-    </div>
 
-    <div id="drawer-tabs" class="bg-white border-b border-slate-200 px-4 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto shrink-0"></div>
-    <div id="drawer-body" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5"></div>
+      <nav id="drawer-tabs" class="flex items-center gap-1 overflow-x-auto p-1 text-xs select-none bg-slate-900/80 backdrop-blur-md border border-white/12 rounded-xl shadow-inner scrollbar-none"></nav>
+    </header>
+
+    <div id="drawer-body" class="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50 space-y-5"></div>
+
+    <footer id="drawer-footer" class="textured-surface bg-sky-950 border-t border-black/40 px-4 py-2.5 sm:px-6 sm:py-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] hidden sm:flex items-center justify-between text-xs text-sky-100/90 shrink-0 shadow-inner">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-medium text-sky-50">SCORM 1.2 Connected &bull; 75% Mastery Benchmark</span>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" onclick="window.closeDrawer()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/15 bg-black/40 hover:bg-black/60 text-white font-bold text-xs shadow-xs transition-all cursor-pointer">
+          <span>Close Drawer</span>
+          <kbd class="font-mono text-[10px] text-sky-200 bg-black/50 px-1.5 py-0.5 rounded border border-white/15">Esc</kbd>
+        </button>
+        <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 select-none focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
+          <img src="images/enac_logo_white.png" alt="ENAC" class="h-4.5 sm:h-5 w-auto object-contain shrink-0 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" height="20">
+        </a>
+      </div>
+    </footer>
   </aside>
 
   <script>
@@ -634,9 +680,9 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
         '</div>' +
         '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">' +
           '<div class="flex flex-wrap items-center gap-2">' +
-            '<button type="button" onclick="window.selectDeckCard(1)" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer transition-colors">Start with Domain 01: Aircraft &rarr;</button>' +
-            '<button type="button" onclick="window.openCardDrawer(10, \'explore\')" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-sky-50 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer transition-colors">Open Visual Blueprints</button>' +
-            '<button type="button" onclick="window.openCardDrawer(12, \'exam\')" class="px-3.5 py-2 rounded-lg bg-sky-900 hover:bg-sky-950 text-white text-xs font-bold cursor-pointer transition-colors">Take Timed Exam</button>' +
+            '<button type="button" onclick="window.selectDeckCard(1)" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-bold tracking-wide bg-sky-600 hover:bg-sky-700 text-white border border-black/10 shadow-xs transition-all duration-150 cursor-pointer hover:shadow-md hover:-translate-y-[1px] active:translate-y-0">Start with Domain 01: Aircraft &rarr;</button>' +
+            '<button type="button" onclick="window.openCardDrawer(10, \'explore\')" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-bold tracking-wide bg-white hover:bg-sky-50 border border-slate-300 text-slate-800 shadow-xs transition-all duration-150 cursor-pointer hover:shadow-md hover:-translate-y-[1px] active:translate-y-0">Open Visual Blueprints</button>' +
+            '<button type="button" onclick="window.openCardDrawer(12, \'exam\')" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-bold tracking-wide bg-sky-900 hover:bg-sky-950 text-white border border-black/10 shadow-xs transition-all duration-150 cursor-pointer hover:shadow-md hover:-translate-y-[1px] active:translate-y-0">Take Timed Exam</button>' +
           '</div>' +
           '<span class="font-mono text-[11px] text-slate-500">Target: 75% Composite Mastery</span>' +
         '</div>' +
@@ -708,9 +754,9 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       '<div class="flex flex-wrap items-center gap-2">' +
         actions.map(function (act) {
           var cls = act.primary
-            ? 'bg-sky-600 hover:bg-sky-700 text-white border-sky-600'
+            ? 'bg-sky-600 hover:bg-sky-700 text-white border-black/10'
             : 'bg-white hover:bg-sky-50 text-slate-800 border-slate-300';
-          return '<button type="button" onclick="window.openCardDrawer(' + card.idx + ', \'' + act.tab + '\')" class="px-3.5 py-2 rounded-lg border text-xs font-bold cursor-pointer transition-colors ' + cls + '">' + window.escHtml(act.label) + '</button>';
+          return '<button type="button" onclick="window.openCardDrawer(' + card.idx + ', \'' + act.tab + '\')" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg border text-xs font-bold tracking-wide shadow-xs transition-all duration-150 cursor-pointer hover:shadow-md hover:-translate-y-[1px] active:translate-y-0 ' + cls + '">' + window.escHtml(act.label) + '</button>';
         }).join('') +
       '</div>' +
       '<span class="font-mono text-[11px] font-bold text-slate-500">' + window.escHtml(card.meta) + '</span>' +
@@ -760,6 +806,11 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
 
     var badgeEl = document.getElementById('counter-badge');
     if (badgeEl) badgeEl.textContent = (selectedDeckIdx + 1) + ' of ' + cards.length;
+
+    var footerStatusEl = document.getElementById('footer-status');
+    if (footerStatusEl && activeCard) {
+      footerStatusEl.textContent = 'Active: ' + activeCard.cardNum + ' — ' + activeCard.title;
+    }
 
     var prevBtn = document.getElementById('prev-btn');
     if (prevBtn) prevBtn.disabled = selectedDeckIdx === 0;
@@ -890,7 +941,8 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     var panel = document.getElementById('drawer-panel');
     if (!panel) return;
     var isFull = panel.classList.toggle('max-w-full');
-    panel.classList.toggle('max-w-[1140px]', !isFull);
+    panel.classList.toggle('max-w-4xl', !isFull);
+    panel.classList.toggle('2xl:max-w-6xl', !isFull);
     var btn = document.getElementById('drawer-fullscreen-btn');
     if (btn) btn.textContent = isFull ? 'Exit Fullscreen' : 'Fullscreen';
   };
@@ -939,9 +991,9 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     if (tabsEl) {
       tabsEl.innerHTML = tabs.map(function (t) {
         var activeCls = activeTab === t.id
-          ? 'bg-sky-700 text-white border-sky-700'
-          : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-sky-50';
-        return '<button type="button" onclick="window.switchDrawerTab(\'' + t.id + '\')" class="px-3 py-1.5 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ' + activeCls + '">' + window.escHtml(t.label) + '</button>';
+          ? 'bg-sky-500 text-white shadow-xs'
+          : 'text-slate-200 hover:text-white hover:bg-white/10';
+        return '<button type="button" onclick="window.switchDrawerTab(\'' + t.id + '\')" class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-all ' + activeCls + '">' + window.escHtml(t.label) + '</button>';
       }).join('');
     }
 
@@ -2869,6 +2921,30 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       }
     }
   });
+
+  window.toggleDeckFullScreen = function () {
+    var docEl = document.documentElement;
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (docEl.requestFullscreen) docEl.requestFullscreen();
+      else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) docEl.webkitExitFullscreen();
+    }
+  };
+
+  function updateDeckFsIcons() {
+    var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    var expandIcon = document.getElementById('deck-fs-icon-expand');
+    var compressIcon = document.getElementById('deck-fs-icon-compress');
+    var btn = document.getElementById('deck-fullscreen-btn');
+    if (expandIcon) expandIcon.classList.toggle('hidden', isFs);
+    if (compressIcon) compressIcon.classList.toggle('hidden', !isFs);
+    if (btn) btn.title = isFs ? 'Exit Fullscreen' : 'Toggle Fullscreen';
+  }
+
+  document.addEventListener('fullscreenchange', updateDeckFsIcons);
+  document.addEventListener('webkitfullscreenchange', updateDeckFsIcons);
 
   document.addEventListener('DOMContentLoaded', function () {
     if (window.AERO_SCORM) window.AERO_SCORM.init();
